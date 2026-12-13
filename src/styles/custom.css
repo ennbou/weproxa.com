@@ -218,6 +218,44 @@
 .pricing-buy-button:hover {
   opacity: 0.9;
 }
+.pricing-buy-button + .pricing-buy-button {
+  margin-top: 0.75rem;
+}
+.pricing-buy-button--secondary {
+  background: transparent;
+  color: var(--sl-color-accent) !important;
+  border: 1px solid var(--sl-color-accent);
+}
+
+.pricing-cycle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .pricing-cycle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* The description grows so every card's button sits on the same line. */
+.pricing-cycle-card .pricing-plan-description {
+  flex-grow: 1;
+}
+.pricing-cycle-card .pricing-buy-button {
+  margin-top: 0;
+}
+.pricing-cycle-price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+  line-height: 1;
+}
+.pricing-cycle-footnote {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--sl-color-gray-3);
+  font-size: 0.875rem;
+}
 
 .pricing-plan-grid {
   display: grid;
@@ -245,6 +283,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--sl-color-white);
+  white-space: nowrap;
 }
 
 .pricing-plan-card--pro {

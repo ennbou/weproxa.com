@@ -95,7 +95,7 @@ const pageTitle = 'Activate WePROXA';
         if (!licenseKey || licenseKey.length > 512) {
           activationTitle.textContent = 'Activation link incomplete';
           activationStatus.textContent =
-            'This link does not contain a valid license key. Open your Lemon Squeezy receipt and try the activation button again.';
+            'This link does not contain a valid license key. Open your purchase receipt email and try the activation button again.';
           activationButton.textContent = 'Open license settings';
           activationButton.href = 'weproxa://settings/license';
           activationButton.removeAttribute('aria-disabled');

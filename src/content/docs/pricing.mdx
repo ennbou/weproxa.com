@@ -1,48 +1,42 @@
 ---
 title: Pricing
-description: WePROXA pricing for macOS and Windows HTTP debugging — free core tools or Pro for $25 with 1 year of updates.
+description: WePROXA pricing for macOS and Windows HTTP debugging. Free core tools, or Pro for $3 a month, $15 a year, or $50 once.
 tableOfContents: false
 ---
 
 import { LinkCard } from '@astrojs/starlight/components';
-
-<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+import FreemiusButton from '../../components/pricing/FreemiusButton.astro';
 
 <div class="pricing-page">
   <section class="pricing-hero-panel">
     <div class="pricing-hero-copy">
       <p class="pricing-eyebrow">Simple licensing for native macOS and Windows workflows</p>
-      <h2>Start free. Unlock the full debugging toolset for $25.</h2>
-      <p class="pricing-lead">
-        WePROXA gives you real debugging tools on the free tier — with generous limits. Go Pro
-        once to remove all limits with a <strong>one-time purchase</strong> that includes
-        <strong>1 year of updates</strong>. Secure payment powered by Lemon Squeezy.
-      </p>
+      <h2>Start free. Go Pro from $3 a month.</h2>
+      <p class="pricing-lead">The free tier has real debugging tools with generous limits. Pro removes every limit. Pay <strong>$3 a month</strong>, <strong>$15 a year</strong>, or <strong>$50 once</strong> for a lifetime license. You can try Pro free for 3 days without a card. Freemius handles the checkout.</p>
 
       <div class="pricing-hero-pills">
         <span>Native macOS and Windows app</span>
-        <span>One-time purchase</span>
-        <span>1 year of updates</span>
+        <span>One license, 2 devices</span>
+        <span>3-day free trial</span>
       </div>
     </div>
 
     <aside class="pricing-highlight-card" aria-label="WePROXA Pro pricing summary">
       <div class="pricing-tier-badge">WePROXA Pro</div>
       <div class="pricing-price-row">
-        <span class="pricing-price">$25</span>
-        <span class="pricing-price-note">one time</span>
+        <span class="pricing-price">$15</span>
+        <span class="pricing-price-note">per year</span>
       </div>
-      <p class="pricing-highlight-copy">
-        Full traffic interception and modification tools for day-to-day API, frontend, and mobile
-        debugging.
-      </p>
+      <p class="pricing-highlight-copy">Or $3 a month, or $50 once for a lifetime license. Every tool for intercepting and changing traffic in API, frontend, and mobile debugging.</p>
       <ul class="pricing-highlight-list">
         <li>All tool limits removed</li>
-        <li>License key activation inside the app</li>
-        <li>1 year of updates included</li>
-        <li>Secure checkout via Lemon Squeezy</li>
+        <li>One license key for up to 2 devices</li>
+        <li>All updates while your license is active</li>
+        <li>3-day free trial, no card needed</li>
+        <li>Secure checkout by Freemius</li>
       </ul>
-      <a href="https://checkout.weproxa.com/checkout/buy/f7b47190-1b2c-4da6-92d6-ca2eb972df39?embed=1" class="lemonsqueezy-button pricing-buy-button">Buy WePROXA Pro</a>
+      <FreemiusButton cycle="annual">Buy WePROXA Pro</FreemiusButton>
+      <FreemiusButton cycle="annual" trial variant="secondary">Try Pro free for 3 days</FreemiusButton>
     </aside>
   </section>
 
@@ -56,10 +50,7 @@ import { LinkCard } from '@astrojs/starlight/components';
         <div class="pricing-plan-price">$0</div>
       </div>
 
-      <p class="pricing-plan-description">
-        Capture, inspect, and troubleshoot HTTP or HTTPS traffic — with real tools, not just
-        read-only inspection.
-      </p>
+      <p class="pricing-plan-description">Capture, inspect, and troubleshoot HTTP or HTTPS traffic with real tools, not just read-only inspection.</p>
 
       <ul class="pricing-feature-list">
         <li>HTTP and HTTPS traffic capture</li>
@@ -85,13 +76,10 @@ import { LinkCard } from '@astrojs/starlight/components';
           <p class="pricing-plan-kicker pricing-plan-kicker--pro">Pro</p>
           <h3>Full debugging surface</h3>
         </div>
-        <div class="pricing-plan-price pricing-plan-price--pro">$25</div>
+        <div class="pricing-plan-price pricing-plan-price--pro">$15/yr</div>
       </div>
 
-      <p class="pricing-plan-description">
-        A one-time purchase for advanced tools that let you pause, rewrite, replay, and simulate
-        traffic with less friction.
-      </p>
+      <p class="pricing-plan-description">Monthly, yearly, or lifetime. Advanced tools that let you pause, rewrite, replay, and simulate traffic with less friction.</p>
 
       <ul class="pricing-feature-list pricing-feature-list--pro">
         <li>Everything in Free, with no limits</li>
@@ -109,19 +97,59 @@ import { LinkCard } from '@astrojs/starlight/components';
         <li>Map Local rule import &amp; export</li>
         <li>MCP integration for AI-assisted debugging</li>
         <li>Blueprint color style</li>
-        <li>1 year of updates</li>
+        <li>One license key for up to 2 devices</li>
+        <li>All updates while your license is active</li>
       </ul>
     </article>
+  </section>
+
+  <section class="pricing-cycle-panel" aria-labelledby="pricing-cycle-title">
+    <div class="pricing-section-heading">
+      <p class="pricing-section-kicker">Billing options</p>
+      <h2 id="pricing-cycle-title">Pick how you pay for Pro</h2>
+      <p>Every option unlocks the same Pro features on up to 2 devices. You can cancel a subscription at any time.</p>
+    </div>
+
+    <div class="pricing-cycle-grid no-mt">
+      <article class="pricing-plan-card pricing-cycle-card">
+        <p class="pricing-plan-kicker">Monthly</p>
+        <div class="pricing-price-row">
+          <span class="pricing-cycle-price">$3</span>
+          <span class="pricing-price-note">per month</span>
+        </div>
+        <p class="pricing-plan-description">Renews every month until you cancel. A good fit for one project or a short contract.</p>
+        <FreemiusButton cycle="monthly">Buy monthly</FreemiusButton>
+      </article>
+
+      <article class="pricing-plan-card pricing-plan-card--pro pricing-cycle-card">
+        <p class="pricing-plan-kicker pricing-plan-kicker--pro">Annual, save 58%</p>
+        <div class="pricing-price-row">
+          <span class="pricing-cycle-price">$15</span>
+          <span class="pricing-price-note">per year</span>
+        </div>
+        <p class="pricing-plan-description">Renews every year until you cancel. A year costs the same as 5 months of the monthly plan.</p>
+        <FreemiusButton cycle="annual">Buy annual</FreemiusButton>
+      </article>
+
+      <article class="pricing-plan-card pricing-cycle-card">
+        <p class="pricing-plan-kicker">Lifetime</p>
+        <div class="pricing-price-row">
+          <span class="pricing-cycle-price">$50</span>
+          <span class="pricing-price-note">once</span>
+        </div>
+        <p class="pricing-plan-description">Pay once. Pro and every future update, with no renewal.</p>
+        <FreemiusButton cycle="lifetime">Buy lifetime</FreemiusButton>
+      </article>
+    </div>
+
+    <p class="pricing-cycle-footnote">Prices are in US dollars. Sales tax or VAT is added at checkout where it applies.</p>
   </section>
 
   <section class="pricing-compare-panel" aria-labelledby="pricing-compare-title">
     <div class="pricing-section-heading">
       <p class="pricing-section-kicker">Feature comparison</p>
       <h2 id="pricing-compare-title">What changes when you go Pro?</h2>
-      <p>
-        The free tier includes real debugging tools with generous limits. Pro removes all limits
-        and unlocks exclusive features like advanced query filtering, network timing metrics, and MCP integration.
-      </p>
+      <p>The free tier includes real debugging tools with generous limits. Pro removes all limits and unlocks exclusive features like advanced query filtering, network timing metrics, and MCP integration.</p>
     </div>
 
     <div class="pricing-compare-table" role="table" aria-label="Free and Pro comparison">
@@ -218,7 +246,7 @@ import { LinkCard } from '@astrojs/starlight/components';
       <div class="pricing-compare-row" role="row">
         <span role="cell">Updates included</span>
         <span role="cell">Core app updates</span>
-        <span role="cell">1 year included</span>
+        <span role="cell">All updates while active</span>
       </div>
     </div>
   </section>
@@ -237,12 +265,12 @@ import { LinkCard } from '@astrojs/starlight/components';
     <div class="pricing-note-card">
       <p class="pricing-note-label">Activation</p>
       <h3>License key</h3>
-      <p>Purchase, receive your key, then activate it from Settings to unlock Pro features inside WePROXA.</p>
+      <p>After you buy, Freemius emails you a license key. Activate it in Settings to unlock Pro inside WePROXA. One key works on up to 2 devices at once.</p>
     </div>
     <div class="pricing-note-card">
       <p class="pricing-note-label">Payments</p>
       <h3>Secure checkout</h3>
-      <p>All payments are processed securely by <a href="https://www.lemonsqueezy.com" target="_blank" rel="noopener noreferrer">Lemon Squeezy</a>, our trusted merchant of record. Your payment data never touches our servers.</p>
+      <p><a href="https://freemius.com/" target="_blank" rel="noopener noreferrer">Freemius, Inc.</a> is our <a href="https://freemius.com/merchant-of-record/" target="_blank" rel="noopener noreferrer">Merchant of Record</a>. Freemius handles payment, billing, and sales tax. Your card details never reach our servers.</p>
     </div>
   </section>
 </div>
@@ -252,22 +280,31 @@ import { LinkCard } from '@astrojs/starlight/components';
 ## Frequently Asked Questions
 
 ### Is there a trial?
-The free tier is available forever with core features, so you can use WePROXA before deciding if you need Pro.
+Yes. You can try Pro free for 3 days, and you don't need a card or PayPal to start. When the trial ends, WePROXA goes back to the free tier unless you buy a license. The free tier itself has no time limit.
 
 ### How do I activate my license?
-After purchasing, you'll receive a license key. Go to **Settings → License** in WePROXA and enter your key to activate.
+After you buy, Freemius emails you a license key. Go to **Settings → License** in WePROXA and enter the key to activate it.
 
-### Can I use my license on multiple machines?
-The standard WePROXA Pro license can be active on one machine at a time. Before moving it, use **Settings → License → Deactivate** to release the current activation. The License settings show your activation usage and the limit attached to your purchase. Contact us if you need volume licensing.
-
-### Do I get free updates?
-Your **$25 Pro purchase** is a one-time payment and includes **1 year of updates**.
+### Can I use my license on more than one computer?
+Yes. One Pro license can be active on 2 devices at the same time. To move it to a third computer, use **Settings → License → Deactivate** on one of the two first. The License settings show how many activations you have used. Contact us if you need licenses for a team.
 
 ### Is Pro a subscription?
-No. WePROXA Pro is a **one-time purchase**, not a recurring subscription.
+The monthly and annual options are subscriptions. They renew automatically until you cancel. If you cancel, Pro stays active until the end of the period you paid for. Then WePROXA goes back to the free tier, and your rules and settings stay on your computer. The lifetime license is a single payment with no renewal.
+
+### How do I cancel a subscription?
+Use the link in your Freemius receipt email, or sign in to the [Freemius customer portal](https://users.freemius.com/). You can also email us at [contact@weproxa.com](mailto:contact@weproxa.com) and we will cancel it for you.
+
+### Do I get free updates?
+Yes. Monthly and annual licenses include every update while the subscription is active. A lifetime license includes every future update.
+
+### Can I get a refund?
+Yes, within 7 days of a payment, if a problem makes WePROXA unusable for you and we can't fix it. Email [contact@weproxa.com](mailto:contact@weproxa.com). We look at each request, and Freemius sends approved refunds back to the card or PayPal account you paid with.
 
 ### Is the payment secure?
-Yes. All purchases are processed by **Lemon Squeezy**, a trusted merchant of record. Your payment information is handled securely and never stored on our servers.
+Yes. [Freemius, Inc.](https://freemius.com/) is our [Merchant of Record](https://freemius.com/merchant-of-record/). Freemius processes the payment, sends the invoice, and handles sales tax. We never see or store your card details.
+
+### I bought WePROXA Pro through Lemon Squeezy. What changes for me?
+Your license keeps the terms it was sold with. It was a single payment that includes 1 year of updates from the purchase date. It works on one computer at a time, unless your purchase allowed more.
 
 ### What are the free tier limits?
 The free tier includes core tools with generous limits: up to 5 Map Local rules, 10 Block List rules, 2 Breakpoint rules, 3 Network Conditioning rules, 2 Scripting rules, 1 workspace with up to 3 Scenarios, and 5 SSL interception hosts. Scenario import is included within those limits. Pro removes these limits and adds Scenario export, the advanced query builder with saved filters, network performance metrics, Map Local import/export, MCP integration, and the Blueprint color style.

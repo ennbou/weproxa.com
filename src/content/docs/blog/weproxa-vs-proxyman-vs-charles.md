@@ -9,6 +9,10 @@ tags:
 excerpt: A side-by-side look at price, free tiers, platforms, and workflow differences between WePROXA, Proxyman, and Charles.
 ---
 
+:::note[Update, December 2026]
+WePROXA Pro now costs $3 a month, $15 a year, or $50 once for a lifetime license, and one license works on 2 devices. The WePROXA prices below are the ones from September 2026. See [Pricing](/pricing/) for the current plans.
+:::
+
 We make WePROXA, so read this as an interested comparison rather than a neutral one. Every price and limit below comes from the vendor's own pricing or license page, checked on 12 September 2026. Where Charles or Proxyman is the better pick, this post says so.
 
 All three tools do the same core job. They sit between your app and the network, decrypt HTTPS with a local certificate authority, and show you what was actually sent and returned. If all you need is to read traffic, any of them will do. The real differences are price, what the free tier lets you build, and how each app handles a debugging setup you want to reuse tomorrow.

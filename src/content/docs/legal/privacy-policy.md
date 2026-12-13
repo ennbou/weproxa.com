@@ -1,15 +1,15 @@
 ---
 title: Privacy Policy
-description: WePROXA privacy policy — how we handle your data.
+description: WePROXA privacy policy. How we handle your data.
 tableOfContents: false
-lastUpdated: 2026-10-30
+lastUpdated: 2026-12-13
 ---
 
-**Effective Date: October 30, 2026**
+**Effective Date: December 13, 2026**
 
 ## Overview
 
-WePROXA ("we", "our", "us") is a native macOS and Windows HTTP/HTTPS proxy debugger. Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights.
+WePROXA ("we", "our", "us") is a native HTTP/HTTPS proxy debugger for macOS, Windows, and Linux. Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights.
 
 ## Data That Stays on Your Device
 
@@ -44,14 +44,26 @@ The WePROXA desktop app may use [Sentry](https://sentry.io) for crash reporting 
 
 No captured network traffic, personal data, or file contents are ever included in error reports.
 
-### License Validation
+### Payments and Personal Data (Freemius)
 
-If you purchase a WePROXA Pro license, your license key is validated through [Lemon Squeezy](https://www.lemonsqueezy.com/). This involves:
+We use [Freemius, Inc.](https://freemius.com/) as our [Merchant of Record](https://freemius.com/merchant-of-record/). When you buy WePROXA Pro or start a free trial, personal data such as your name, email address, billing details, and transaction information is collected by Freemius and stored to process payments, manage subscriptions and licenses, and provide billing support. Freemius shares your name, email address, and purchase details with us so we can answer billing and license questions.
 
-- Sending your license key to Lemon Squeezy's API for activation and validation.
-- Lemon Squeezy processes your payment and stores your purchase information under their own [privacy policy](https://www.lemonsqueezy.com/privacy).
+We never receive or store your full card number or PayPal credentials.
 
-We do not store your payment information. We only store your license key locally on your device.
+Our pricing page loads the Freemius checkout script from Freemius's servers, so Freemius receives your IP address and browser details when you open that page. The checkout form itself runs on Freemius's site.
+
+For more information about Freemius's data practices and your privacy rights, see the [Freemius Privacy Policy](https://freemius.com/privacy/).
+
+### License Activation
+
+When you activate a Pro license, the desktop app sends two things to the license service of the store you bought it from:
+
+- Your license key.
+- A random identifier that WePROXA creates once for this installation. It is used to count how many devices use the license.
+
+This lets the app activate, check, and deactivate the license. The license service is Freemius for licenses bought through Freemius, and [Lemon Squeezy](https://www.lemonsqueezy.com/) for licenses bought through Lemon Squeezy before we moved to Freemius. Lemon Squeezy keeps the purchase information for those licenses under its own [privacy policy](https://www.lemonsqueezy.com/privacy).
+
+The app stores your license key and the license details it receives locally on your device.
 
 ### Desktop App Analytics and Feature Flags (PostHog)
 
@@ -82,14 +94,27 @@ Desktop analytics and feature-flag requests do **not** include intercepted reque
 |---------|---------|-------------|
 | PostHog | Website analytics | Anonymous page views and interactions |
 | Sentry | Crash reporting | Error details, app version |
-| Lemon Squeezy | License & payments | License key, payment info |
+| Freemius | Payments, subscriptions, and licenses (Merchant of Record) | Name, email address, billing details, transaction information, license key, installation identifier |
+| Lemon Squeezy | Licenses bought before the move to Freemius | License key, installation identifier |
 | PostHog | Desktop app analytics and feature flags | Anonymous install/session IDs, selected usage events, and app/platform metadata |
 
 Each service operates under its own privacy policy.
 
 ## Data Storage and Security
 
-Captured traffic and local configuration are stored locally on your device. We do not operate servers that store your captured traffic. Communication with third-party services (Sentry, Lemon Squeezy, PostHog) uses HTTPS encryption.
+Captured traffic and local configuration are stored locally on your device. We do not operate servers that store your captured traffic. Communication with third-party services (Sentry, Freemius, Lemon Squeezy, PostHog) uses HTTPS encryption.
+
+## Legal Basis for Processing (EEA and UK)
+
+If you are in the European Economic Area or the United Kingdom, we rely on these legal bases:
+
+- **Payments, licenses, and billing support:** to perform our contract with you.
+- **Tax and accounting records:** to meet legal obligations. Freemius keeps these records as Merchant of Record.
+- **Anonymous analytics and crash reports:** our legitimate interest in keeping WePROXA reliable and improving it.
+
+## Your Rights
+
+You can ask us to access, correct, or delete the personal data we hold about you. Email [contact@weproxa.com](mailto:contact@weproxa.com). For data that Freemius holds as Merchant of Record, see the [Freemius Privacy Policy](https://freemius.com/privacy/). You also have the right to complain to your local data protection authority.
 
 ## Children's Privacy
 

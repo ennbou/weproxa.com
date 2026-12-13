@@ -1,0 +1,94 @@
+---
+import {
+  type BillingCycle,
+  hostedCheckoutUrl,
+  isFreemiusConfigured,
+} from './freemius';
+
+type Props = {
+  cycle: BillingCycle;
+  /** Starts the plan's free trial, which asks for no payment method. */
+  trial?: boolean;
+  variant?: 'primary' | 'secondary';
+};
+
+const { cycle, trial = false, variant = 'primary' } = Astro.props;
+
+// A published page with empty IDs would send every buyer to a broken checkout.
+if (import.meta.env.PROD && !isFreemiusConfigured()) {
+  throw new Error(
+    'Set FREEMIUS_PRODUCT_ID, FREEMIUS_PLAN_ID, and FREEMIUS_PUBLIC_KEY in src/components/pricing/freemius.ts before building the site.',
+  );
+}
+---
+
+<a
+  class:list={['pricing-buy-button', { 'pricing-buy-button--secondary': variant === 'secondary' }]}
+  href={hostedCheckoutUrl(cycle, trial)}
+  data-freemius-cycle={cycle}
+  data-freemius-trial={trial ? 'free' : undefined}
+>
+  <slot />
+</a>
+
+<script>
+  import {
+    FREEMIUS_IMAGE,
+    FREEMIUS_LICENSES,
+    FREEMIUS_PLAN_ID,
+    FREEMIUS_PRODUCT_ID,
+    FREEMIUS_PUBLIC_KEY,
+  } from './freemius';
+
+  type FreemiusCheckout = { open(options: Record<string, unknown>): void };
+  type FreemiusGlobal = {
+    Checkout: new (options: Record<string, unknown>) => FreemiusCheckout;
+  };
+
+  const SCRIPT_URL = 'https://checkout.freemius.com/js/v1/';
+
+  let checkout: FreemiusCheckout | undefined;
+
+  function freemiusCheckout(): FreemiusCheckout | undefined {
+    const freemius = (window as Window & { FS?: FreemiusGlobal }).FS;
+    if (!freemius) {
+      return undefined;
+    }
+    checkout ??= new freemius.Checkout({
+      product_id: FREEMIUS_PRODUCT_ID,
+      plan_id: FREEMIUS_PLAN_ID,
+      public_key: FREEMIUS_PUBLIC_KEY,
+      image: FREEMIUS_IMAGE,
+    });
+    return checkout;
+  }
+
+  // Loaded once for the whole page, however many buy buttons it has.
+  const script = document.createElement('script');
+  script.src = SCRIPT_URL;
+  script.async = true;
+  document.head.append(script);
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const link = target?.closest<HTMLAnchorElement>('a[data-freemius-cycle]');
+    if (!link) {
+      return;
+    }
+    // A click that opens a new tab or window goes to the hosted checkout page.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const overlay = freemiusCheckout();
+    if (!overlay) {
+      return;
+    }
+    event.preventDefault();
+    overlay.open({
+      name: 'WePROXA',
+      billing_cycle: link.dataset.freemiusCycle,
+      licenses: FREEMIUS_LICENSES,
+      trial: link.dataset.freemiusTrial ?? false,
+    });
+  });
+</script>
