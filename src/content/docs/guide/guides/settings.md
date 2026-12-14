@@ -68,6 +68,13 @@ Paste a key into **License Key** and click **Activate**. Successful activation s
 - **Revalidate** checks the license again with the license server.
 - **Deactivate** frees this machine's activation, for example before you move the license to another computer.
 
+WePROXA Pro is sold through Freemius. Its keys start with `sk_`. Keys bought earlier through Lemon Squeezy keep working. Paste either kind into the same field: WePROXA sends each key to the store that sold it, and later checks go to that same store.
+
+- **Entering the key you already use.** If you activate the key this computer already uses, WePROXA checks that activation again. It does not use up another of the key's device activations.
+- **Replacing a license.** When you activate a different key, WePROXA releases the old key's activation only after the new key is active. If the new key fails, the old license stays.
+- **Renewing.** If your license expired and you renew it, WePROXA checks it again at the next launch and unlocks Pro. You don't need to enter the key again.
+- **Working offline.** If WePROXA cannot reach the license server, or the server answers with an error, an active license keeps working for up to seven days after its last successful check. Only a clear answer from the server about your license changes its state.
+
 ### When Activation Fails
 
 The error message says what went wrong and what to do next:
@@ -146,6 +153,8 @@ WePROXA registers the `weproxa://` URL scheme. Open one of these links in a brow
 | `weproxa://activate/<license-key>` | Same as above |
 | `weproxa://mcp/connect?client=<client>` | Opens **MCP Server** with an AI client's setup selected |
 | `weproxa://mcp/connect?client=<client>&scope=<scope>` | Same, with the configuration scope selected |
+
+A license key can contain characters such as `%`, `^`, `+`, or `;`. Encode the key in an activation link the way JavaScript's `encodeURIComponent` does, for example `%` as `%25` and `+` as `%2B`. Both activation link forms decode it.
 
 Section names are `theme` (Appearance), `proxy`, `networkHealth`, `certificate`, `remoteAccess`, `mcpServer`, `license`, `shortcuts`, `about`, and `reset`.
 

@@ -54,8 +54,15 @@ If a compressed message cannot be inflated, WePROXA falls back to showing that t
 
 WePROXA keeps the most recent frames for each request and trims older entries after the frame log reaches its retention limit. Tunnel byte totals are still recorded when the upgraded connection closes, even if the message log has been trimmed.
 
+## Model Calls Over WebSocket
+
+OpenAI Responses has a WebSocket mode, which Codex uses. On such a socket (a path ending in `/responses`), WePROXA keeps each text message whole, up to 16 MiB, next to the frame preview. The **AI** tab then shows the socket's model calls one turn at a time, with arrows to step between turns, and updates while the socket is open.
+
+The **Frames** tab still shows the same frames and previews as on any other socket. See [Codex and WebSocket Turns](/guide/features/ai-inspector/#codex-and-websocket-turns).
+
 ## Related Docs
 
 - [Inspect Requests](/guide/features/inspect-requests/)
+- [AI Inspector](/guide/features/ai-inspector/)
 - [HTTPS Debugging](/guide/guides/https-debugging/)
 - [SSL Interception](/guide/guides/ssl-interception/)

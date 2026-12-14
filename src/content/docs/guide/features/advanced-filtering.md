@@ -137,6 +137,7 @@ WePROXA shows an in-app warning whenever part of the active filter cannot run ag
 - **Response Header** — search across response header names and values
 - **Request Cookies** — cookies sent with the request
 - **Response Set-Cookie** — cookies set by the response
+- **AI Model** — the model a [model API call](/guide/features/ai-inspector/) asks for (e.g., `gpt-4o`, `claude-sonnet-4-5`). Empty for requests that are not model calls, and for calls that name no model
 
 ### Enum fields
 
@@ -144,6 +145,7 @@ WePROXA shows an in-app warning whenever part of the active filter cannot run ag
 - **Protocol** — HTTP version (HTTP/0.9, HTTP/1.0, HTTP/1.1, HTTP/2.0, HTTP/3.0)
 - **Status Code** — HTTP status code, with wildcard support (e.g., `2xx` for any 200-level, `4xx` for any 400-level)
 - **Content Type** — response MIME type with common values (JSON, HTML, CSS, images, etc.)
+- **AI API** — the format of a [model API call](/guide/features/ai-inspector/): OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages. Its first operator, **Is any**, matches every model call, so picking the field shows only model calls at once. **Is none** matches every other request
 
 ### Numeric fields
 
@@ -167,6 +169,8 @@ Different field types support different operators:
 
 ### Enum operators
 `Equals` · `Does not equal` · `Is one of` · `Is not one of`
+
+**AI API** also takes `Is any` and `Is none`.
 
 ### Date operators
 `Equals` · `Before` · `After` · `Between`
@@ -193,4 +197,5 @@ Saved request snapshots are filtered client-side by metadata only.
 - Use `matches regex` for complex pattern matching (e.g., `/api/v[0-9]+/users`)
 - Use `duration > 1000` to find slow requests (over 1 second)
 - Use `response body contains error` to search inside response payloads
+- Use `AI API is any` AND `AI Model starts with claude` to find every call to a Claude model, whatever host it went to
 - When working in **Saved Requests**, prefer host, path, method, status, size, and timestamp filters over body or header filters

@@ -91,6 +91,7 @@ export default defineConfig({
 									{ label: 'Workspaces', slug: 'guide/features/workspaces' },
 									{ label: 'Scenarios', slug: 'guide/features/scenarios' },
 									{ label: 'WebSocket Inspection', slug: 'guide/features/websocket-inspection' },
+									{ label: 'AI Inspector', slug: 'guide/features/ai-inspector' },
 									{ label: 'Breakpoints', slug: 'guide/features/breakpoints' },
 									{ label: 'Map Local', slug: 'guide/features/map-local' },
 									{ label: 'Repeat Requests', slug: 'guide/features/repeat-requests' },

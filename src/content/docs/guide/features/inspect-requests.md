@@ -22,6 +22,7 @@ The default layout opens with the source sidebar visible and the **URL** column 
 - **HTTP Version** — Negotiated protocol (HTTP/1.1, HTTP/2.0, etc.)
 - **Client** — The application or browser that made the request, shown with its app icon on macOS, Windows, and Linux when one is available (a generic glyph is used as a fallback)
 - **Simulator** — The iOS Simulator device that sent the request, with its OS. Hidden by default. Empty for requests from outside a Simulator. See [iOS Simulator](/guide/guides/ios-simulator/#viewing-simulator-traffic)
+- **AI** — For a model API call, the model the request asks for and the API format. Hidden by default. Empty for other requests. Sorting by this column keeps the calls to one model together. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
 - **Request Size** — Request body size
 - **Response Size** — Response body size, or tunnel byte totals after an upgraded connection closes
 - **Time** — Timestamp of the request (HH:MM:SS)
@@ -29,6 +30,8 @@ The default layout opens with the source sidebar visible and the **URL** column 
 - **Scenario** — Scenario that was active when the request was captured
 
 Columns are sortable (click headers), draggable (reorder by dragging), resizable, and can be shown or hidden via the column visibility picker.
+
+While the **AI** column is hidden, a sparkle icon in the **URL** cell marks each model API call (in the **Path** cell when **URL** is hidden too). Hover over the icon to see the model, the format, and the host.
 
 ### Column Widths
 
@@ -149,6 +152,7 @@ When you select an HTTPS request from a host that WePROXA is not decrypting, a b
 - **Query** — The URL query string decoded into a name/value table (count shown in the tab label). This tab appears only when the request URL has query parameters, and empty names or values are shown as `(empty)`
 - **Cookies** — Request `Cookie` headers parsed into individual cookie names and values
 - **Body** — Request body with syntax highlighting (JSON, XML, HTML, etc.), or media preview for binary content
+- **AI** — For a model API call, what the model was asked: instructions, messages, tools, and parameters. This tab appears only for model calls. See [AI Inspector](/guide/features/ai-inspector/)
 - **Raw** — Full HTTP/1.1 request format (method, path, headers, and body)
 
 Large request bodies load on demand so selecting a request stays responsive even when the payload is big. Body buffering is bounded so unusually large uploads cannot force WePROXA to keep unlimited data in memory.
@@ -166,12 +170,15 @@ If the request came from an iOS Simulator, a **Simulator** line under the reques
 - **Headers** — All response headers in a key-value table (count shown in the tab label)
 - **Cookies** — Response `Set-Cookie` headers grouped by cookie, including attributes such as `Path`, `Domain`, `HttpOnly`, `Secure`, and `SameSite`
 - **Body** — Response body with auto-formatting and syntax highlighting. JSON is pretty-printed. Images, video, and audio are previewed inline with file metadata (content type, size, dimensions)
+- **AI** — For a model API call, what came back: how the response ended, the model's output, and token usage. This tab appears only for model calls
 - **Raw** — Full HTTP/1.1 response format (status line, headers, and body)
 - **Frames** — WebSocket frames for successful `101 Switching Protocols` responses, with sent/received filters, payload search, opcodes, sizes, and timestamps
 
 For large text or media responses, WePROXA shows the response metadata first and lets you click **Load body** only when you actually need the full content. The response **Download** action is available from both the body and raw views.
 
 When the response has a body, select **Inspect JSON** beside the response tabs to open it in the standalone [JSON Tools](/guide/features/json-tools/) workbench. WePROXA does not rely on the response's content type: malformed JSON and incorrectly labeled API responses still open, and the workbench explains the parse error. The same action is available under **Tools → Inspect JSON** in the request context menu.
+
+For a model API call, the sparkle button next to either **AI** tab (**Open in AI Inspector**) opens the call in the [AI Inspector](/guide/features/ai-inspector/#the-ai-inspector-window) window, with the whole conversation, the tools, the details, and the raw bodies.
 
 When a WebSocket connection is captured, WePROXA displays the request as `ws://` or `wss://` and opens the Frames tab automatically. See [WebSocket Inspection](/guide/features/websocket-inspection/) for details.
 
@@ -192,6 +199,7 @@ Toggle to the source/tree view in the sidebar to see requests organized into sec
 - **Sessions** — Named collections of stored exchanges, including active recordings; select a session to inspect it or use **+** to create one ([Sessions & HAR Export](/guide/features/sessions/))
 - **Filters** — Your [saved advanced filters](/guide/features/advanced-filtering/#saved-filters) (Pro)
 - **Modified by Tool** — Requests changed by a tool, grouped under the tool that changed them (Map Local, Breakpoints, Block List, Network Conditioning, Scripting, Pass-Through, or Repeat), so you can see exactly what each rule touched. Requests you replayed appear under the **Repeat** group, and requests refused by [Pass-Through containment](/guide/features/pass-through/) under **Pass-Through**. Long lists collapse behind a **Show N more** control
+- **AI Calls** — Model API calls in the live log, grouped by format (OpenAI Chat Completions, OpenAI Responses, Anthropic Messages), then by model. Calls that name no model are listed last. The group appears once WePROXA captures a model call, and the Explorer search matches format and model names. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
 - **Pinned** — Manually pinned hosts for quick access (pin/unpin via right-click)
 - **SSL Enabled** — Hosts with SSL interception enabled (toggle via right-click)
 - **SSL Enabled Apps** — Apps with SSL interception enabled, grouped as app → host → path
