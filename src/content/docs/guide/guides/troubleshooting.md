@@ -29,6 +29,7 @@ The device doesn't trust WePROXA's root CA.
 
 - **On macOS**: open **Settings** → **CA Certificate** and install the WePROXA Root CA, or follow [Certificate Trust](/guide/guides/certificate-trust/) to trust it manually.
 - **On Windows**: open **Settings** → **CA Certificate** and choose **Learn More**, or read [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/) before deciding whether to trust a local CA.
+- **On Linux**: open **Settings** → **CA Certificate** and click **Install & Trust**. Chrome, Chromium, and Firefox keep their own certificate stores, and WePROXA adds the certificate to them only when `certutil` is installed. See [Linux HTTPS Certificate Setup](/guide/guides/linux-https-certificate-setup/).
 - **On Android Emulator**: install the CA in the Android user store and configure your debug app to trust user CAs. Follow [Android Emulator](/guide/guides/android-emulator/) for the complete certificate and proxy setup.
 - **On a remote device**: see [Remote Devices](/guide/guides/remote-devices/) to install and trust the certificate over QR code.
 - **Firefox**: uses its own certificate store. Enable `security.enterprise_roots.enabled` in `about:config`, or import the CA manually from **Settings** → **Privacy & Security** → **Certificates**.
@@ -54,7 +55,7 @@ WePROXA restores your previous system proxy settings on exit. If it was force-ki
 
 Current versions reset proxy state in platform-specific ways so the system is left in a usable state even if cleanup is interrupted.
 
-**Fix**: reopen WePROXA and quit normally. On macOS, you can also disable the proxy manually in **System Settings** → **Network** → your connection → **Details** → **Proxies**. On Windows, open **Settings** → **Network & internet** → **Proxy** and turn off manual proxy setup, or clear the stale WePROXA host and port.
+**Fix**: reopen WePROXA and quit normally. On macOS, you can also disable the proxy manually in **System Settings** → **Network** → your connection → **Details** → **Proxies**. On Windows, open **Settings** → **Network & internet** → **Proxy** and turn off manual proxy setup, or clear the stale WePROXA host and port. On Linux with GNOME, open **Settings** → **Network** → **Network Proxy** and choose **Disabled**. With KDE Plasma, open **System Settings** → **Network** → **Proxy** and choose **No proxy**.
 
 ## Window Flashes While Resizing
 
@@ -157,6 +158,6 @@ You can find your version and build commit in **Settings** → **About**. Includ
 Include the following when opening a [GitHub issue](https://github.com/ennbou/weproxa.com/issues):
 
 - WePROXA version and the build commit shown next to it (**Settings** → **About**)
-- Operating system version and hardware details (macOS Apple Silicon / Intel, or Windows version)
+- Operating system version and hardware details (macOS Apple Silicon / Intel, Windows version, or Linux distribution, desktop, and x86_64 / ARM64)
 - A short description of what you expected and what happened
 - Steps to reproduce — ideally with a public URL, a mock server, or the command you're running

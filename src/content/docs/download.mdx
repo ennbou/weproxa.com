@@ -1,0 +1,54 @@
+---
+title: Download WePROXA
+description: Download WePROXA, the HTTP/HTTPS proxy debugger, for macOS, Windows, or Linux. Free to use, with Pro from $3 a month.
+template: splash
+head:
+  - tag: title
+    content: Download WePROXA for macOS, Windows, and Linux
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import DownloadOptions from '../../components/download/DownloadOptions.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { productGraph } from '../../data/structured-data.mjs';
+
+<JsonLd data={productGraph()} />
+
+WePROXA is free to download and use. The free tier has no time limit. [Pro](/pricing/) removes the rule limits and adds the MCP server for AI agents, from $3 a month, with a 3-day free trial.
+
+<DownloadOptions />
+
+## For CI Jobs and Scripts
+
+`weproxa-cli` runs the proxy without a window, on macOS and Linux. It serves your Scenarios to tests, saves a HAR file and a report, and fails the job when a check finds a problem. It does not need the app or a license.
+
+```sh
+curl -fsSL https://weproxa.com/cli | bash
+```
+
+See [Headless CLI](/guide/guides/headless-cli/) for the details.
+
+## After You Install
+
+<CardGrid>
+  <LinkCard
+    title="Quick Start"
+    description="Start the proxy and capture your first request in under 2 minutes."
+    href="/guide/getting-started/quick-start/"
+  />
+  <LinkCard
+    title="Trust the Certificate"
+    description="Let WePROXA decrypt HTTPS traffic from your browser and apps."
+    href="/guide/guides/certificate-trust/"
+  />
+  <LinkCard
+    title="Capture a Phone or Simulator"
+    description="Route an iPhone, an Android device, or a simulator through WePROXA."
+    href="/guide/guides/remote-devices/"
+  />
+  <LinkCard
+    title="Connect an AI Agent"
+    description="Let Claude Code, Codex, Cursor, or GitHub Copilot work with your traffic through MCP."
+    href="/guide/guides/mcp-integration/"
+  />
+</CardGrid>

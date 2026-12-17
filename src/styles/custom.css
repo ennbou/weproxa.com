@@ -34,14 +34,7 @@
   display: block;
 }
 
-/* Landing page hero overrides */
-.hero {
-  padding-block: 3rem;
-}
-
-.hero .hero-html {
-  margin-block-end: 1rem;
-}
+/* The homepage hero's layout lives in src/components/Hero.astro. */
 
 /* Make the logo slightly larger in the nav */
 [data-logo] img {
@@ -74,6 +67,7 @@
   .pricing-hero-panel {
     grid-template-columns: 1.2fr 0.8fr;
     gap: 4rem;
+    align-items: start;
   }
 }
 
@@ -214,6 +208,9 @@
   text-decoration: none !important;
   transition: opacity 0.15s ease;
   align-self: stretch;
+}
+.pricing-buy-button {
+  text-wrap: balance;
 }
 .pricing-buy-button:hover {
   opacity: 0.9;

@@ -1,0 +1,116 @@
+---
+// Screenshots of the app, each with a line of text and a link to its guide.
+import { Image } from 'astro:assets';
+import breakpointEditor from '../../assets/generated/screenshots/features/breakpoints/response-editor.png';
+import diffWindow from '../../assets/generated/screenshots/features/diff/window.png';
+import mapLocalWindow from '../../assets/generated/screenshots/features/map-local/window.png';
+
+const items = [
+  {
+    title: 'Mock an API without touching the server',
+    text: 'Map Local answers a matching request with a local file or an inline body, with the status and headers you choose.',
+    href: '/guide/features/map-local/',
+    linkText: 'Map Local guide',
+    image: mapLocalWindow,
+    alt: 'The WePROXA Map Local window with three rules that answer API and image requests with local files',
+  },
+  {
+    title: 'Pause a response and change it',
+    text: 'A breakpoint holds a request or a response. Edit the status, headers, or body, then let it continue.',
+    href: '/guide/features/breakpoints/',
+    linkText: 'Breakpoints guide',
+    image: breakpointEditor,
+    alt: 'The WePROXA response breakpoint editor showing a paused JSON response ready to edit',
+  },
+  {
+    title: 'See what changed between two requests',
+    text: 'Compare two captured requests side by side, headers and bodies, request and response.',
+    href: '/guide/features/diff-requests/',
+    linkText: 'Diff guide',
+    image: diffWindow,
+    alt: 'The WePROXA Diff window comparing the authorization header of two requests',
+  },
+];
+---
+
+<div class="showcase not-content">
+  {
+    items.map((item) => (
+      <article class="showcase__item">
+        <div class="showcase__image">
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 60rem) 22rem, 100vw"
+          />
+        </div>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+        <a href={item.href} class="showcase__link">
+          {item.linkText} <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .showcase {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .showcase__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .showcase__image {
+    display: block;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .showcase__image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    /* The breakpoint editor is wider than the others; it sits centered, uncut. */
+    object-fit: contain;
+  }
+
+  .showcase h3 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    line-height: 1.3;
+  }
+
+  .showcase p {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+  }
+
+  .showcase__link {
+    margin-top: auto;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .showcase__link:hover {
+    text-decoration: underline;
+  }
+</style>

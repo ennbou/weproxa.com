@@ -1,8 +1,12 @@
 # 🌐 WePROXA
 
-**The native macOS and Windows HTTP/HTTPS proxy debugger**
+**The HTTP/HTTPS proxy debugger for macOS, Windows, and Linux**
 
-WePROXA is a native macOS and Windows proxy debugger for inspecting, intercepting, and replaying HTTP and HTTPS traffic. It gives you a fast, focused way to understand requests and responses, test edge cases, swap remote assets with local files, and capture traffic from browsers, apps, simulators, and real devices.
+WePROXA is a proxy debugger for macOS, Windows, and Linux for inspecting, intercepting, and replaying HTTP and HTTPS traffic. It gives you a fast, focused way to understand requests and responses, test edge cases, swap remote assets with local files, and capture traffic from browsers, apps, simulators, and real devices.
+
+This repository holds the [weproxa.com](https://weproxa.com) website and documentation. The app's source code is not public.
+
+**Found a bug or want a feature?** [Open an issue](https://github.com/ennbou/weproxa.com/issues/new/choose) here. For anything else, see [Contact](https://weproxa.com/contact/).
 
 ---
 
@@ -19,6 +23,9 @@ curl -fsSL https://weproxa.com/i | bash
 - **macOS** 11.0 (Big Sur) or later
 - **Architecture**: Apple Silicon (M1/M2/M3) or Intel Mac
 - **Windows** 10 or 11, installed from the [Microsoft Store](https://apps.microsoft.com/detail/9p9npx1zvrjs)
+- **Linux** (preview): x86_64 or ARM64 with glibc 2.35 or newer, such as Ubuntu 22.04 or later, Debian 12, or Fedora
+
+Every download is on the [Download page](https://weproxa.com/download/).
 
 ## ✨ Why WePROXA?
 
@@ -36,7 +43,7 @@ It's especially useful for:
 - 🔎 **Deep inspection**: See request and response headers, bodies, status, timing, and connection details in one focused interface.
 -  **Breakpoints and interception**: Pause traffic before it reaches the server or client, then edit requests and responses in place.
 -  **Request replay**: Resend captured requests immediately or open them in the repeat editor to test variations safely.
--  **HTTPS inspection**: Generate and trust a local certificate on macOS or Windows so encrypted traffic can be inspected when needed.
+-  **HTTPS inspection**: Generate and trust a local certificate on macOS, Windows, or Linux so encrypted traffic can be inspected when needed.
 -  **Map Local**: Replace remote resources with local files to prototype UI changes, mock assets, or test fixes without touching the backend.
 -  **Workspaces**: Keep Map Local, Breakpoints, Block List, Network Conditioning, and Scripting rules isolated by project or test scenario.
 -  **Scenarios**: Activate and share the exact Workspace rules and tool states for one acceptance criterion.
@@ -51,9 +58,9 @@ It's especially useful for:
 
 ## ⚡ Quick Start
 
-1. **Install** WePROXA using the macOS terminal command above or from the [Microsoft Store](https://apps.microsoft.com/detail/9p9npx1zvrjs) on Windows.
-2. **Launch** the app from your Applications folder or Start menu.
-3. **Start** the proxy by clicking the toolbar play button or pressing `⌘ + P` on macOS or `Ctrl + P` on Windows.
+1. **Install** WePROXA using the terminal command above on macOS or Linux, or from the [Microsoft Store](https://apps.microsoft.com/detail/9p9npx1zvrjs) on Windows.
+2. **Launch** the app from your Applications folder, Start menu, or app menu.
+3. **Start** the proxy by clicking the toolbar play button or pressing `⌘ + P` on macOS or `Ctrl + P` on Windows and Linux.
 4. **Enable** the system proxy via the network button in the toolbar.
 5. **Trust** the WePROXA root certificate if you want to inspect HTTPS traffic.
 6. **Intercept** by adding a target host to the SSL interception list, then use your browser or app normally.
@@ -66,6 +73,8 @@ If you want the full setup guide, screenshots, and feature walkthroughs, start h
 - 🏠 [**Home**](https://weproxa.com)
 -  [Installation macOS](https://weproxa.com/guide/getting-started/installation/)
 -  [Installation Windows](https://weproxa.com/guide/getting-started/installation-windows/)
+-  [Installation Linux](https://weproxa.com/guide/getting-started/installation-linux/)
+-  [Pricing](https://weproxa.com/pricing/)
 -  [Microsoft Store](https://apps.microsoft.com/detail/9p9npx1zvrjs)
 -  [Quick Start](https://weproxa.com/guide/getting-started/quick-start/)
 -  [Inspect Requests](https://weproxa.com/guide/features/inspect-requests/)

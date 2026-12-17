@@ -1,49 +1,159 @@
 ---
-import type { Props } from '@astrojs/starlight/props';
 import Default from '@astrojs/starlight/components/Footer.astro';
+import {
+  CHANGELOG_PATH,
+  CONTACT_EMAIL,
+  DOCS_PATH,
+  DOWNLOAD_PATH,
+  SOCIAL_LINKS,
+} from '../data/site.mjs';
+
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Features', href: '/features/' },
+      { label: 'Download', href: DOWNLOAD_PATH },
+      { label: 'Pricing', href: '/pricing/' },
+      { label: 'Changelog', href: CHANGELOG_PATH },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Docs', href: DOCS_PATH },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'FAQ', href: '/guide/faq/' },
+      { label: 'Troubleshooting', href: '/guide/guides/troubleshooting/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Contact', href: '/contact/' },
+      { label: 'Privacy Policy', href: '/legal/privacy-policy/' },
+      { label: 'Terms of Service', href: '/legal/terms-of-service/' },
+    ],
+  },
+  {
+    title: 'Community',
+    links: SOCIAL_LINKS.map((social) => ({
+      label: social.short === 'GitHub' ? 'GitHub Issues' : social.short,
+      href: social.href,
+      external: true,
+    })),
+  },
+];
 ---
 
 <Default {...Astro.props}><slot /></Default>
 
-<footer class="legal-footer">
-  <div class="legal-footer-inner">
-    <span>&copy; {new Date().getFullYear()} WePROXA. All rights reserved.</span>
-    <nav class="legal-footer-links">
-      <a href="/legal/privacy-policy/">Privacy Policy</a>
-      <a href="/legal/terms-of-service/">Terms of Service</a>
-      <a href="https://www.linkedin.com/company/weproxa" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://x.com/WePROXA" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="mailto:contact@weproxa.com">Contact</a>
-    </nav>
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__name">WePROXA</a>
+      <p>HTTP/HTTPS proxy debugger for macOS, Windows, and Linux.</p>
+      <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    </div>
+    {
+      columns.map((column) => (
+        <nav class="site-footer__column" aria-label={column.title}>
+          <p class="site-footer__title">{column.title}</p>
+          <ul>
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  {...('external' in link && link.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
   </div>
+  <p class="site-footer__copyright">&copy; {new Date().getFullYear()} WePROXA. All rights reserved.</p>
 </footer>
 
 <style>
-  .legal-footer {
+  .site-footer {
+    margin-top: 2rem;
     border-top: 1px solid var(--sl-color-gray-5);
-    padding: 1.5rem var(--sl-content-pad-x);
-    font-size: var(--sl-text-xs);
+    padding: 2rem 0 1.5rem;
+    font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
   }
-  .legal-footer-inner {
-    max-width: var(--sl-content-width);
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 2rem;
   }
-  .legal-footer-links {
-    display: flex;
-    gap: 1.25rem;
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
   }
-  .legal-footer-links a {
+
+  @media (min-width: 60rem) {
+    :global(:root:not([data-has-sidebar])) .site-footer__inner {
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+    }
+    :global(:root:not([data-has-sidebar])) .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-footer__brand p + p {
+    margin-top: 0.5rem;
+  }
+
+  .site-footer__name {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .site-footer__title {
+    margin-bottom: 0.625rem !important;
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-footer li + li {
+    margin-top: 0.375rem;
+  }
+
+  .site-footer a {
     color: var(--sl-color-gray-3);
     text-decoration: none;
   }
-  .legal-footer-links a:hover {
+
+  .site-footer a:hover {
     color: var(--sl-color-white);
     text-decoration: underline;
+  }
+
+  .site-footer__copyright {
+    margin-top: 2rem !important;
+    font-size: var(--sl-text-xs);
   }
 </style>

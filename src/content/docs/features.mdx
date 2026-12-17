@@ -1,0 +1,164 @@
+---
+title: Features
+description: Everything WePROXA does to inspect, mock, change, and replay HTTP and HTTPS traffic on macOS, Windows, and Linux, with links to each guide.
+template: splash
+---
+
+import { CardGrid, LinkButton, LinkCard } from '@astrojs/starlight/components';
+
+WePROXA sits between your apps and the network. It shows every request and response, decrypts the HTTPS hosts you choose, and lets you answer, pause, change, or block traffic without touching your code or your server. Most tools are in the free tier. Features marked **Pro** need a [Pro license](/pricing/).
+
+<LinkButton href="/download/" icon="download" iconPlacement="start">Download free</LinkButton>
+<LinkButton href="/pricing/" variant="secondary">Compare Free and Pro</LinkButton>
+
+![The WePROXA main window with the request list, the Explorer, and a request's headers and response body](../../assets/guide/features/inspect-requests/request_details.png)
+
+## Capture and Inspect
+
+<CardGrid>
+  <LinkCard
+    title="Inspect Requests"
+    description="Headers, bodies, cookies, timing, and the client app for every request, in one window."
+    href="/guide/features/inspect-requests/"
+  />
+  <LinkCard
+    title="HTTPS Interception"
+    description="Decrypt only the hosts or apps you choose, with a certificate made on your computer."
+    href="/guide/guides/ssl-interception/"
+  />
+  <LinkCard
+    title="WebSocket Inspection"
+    description="Follow a WebSocket frame by frame, including compressed messages."
+    href="/guide/features/websocket-inspection/"
+  />
+  <LinkCard
+    title="Advanced Filtering"
+    description="Filter by method, host, status, headers, or body. The query builder and saved filters are Pro."
+    href="/guide/features/advanced-filtering/"
+  />
+  <LinkCard
+    title="Network Performance Metrics"
+    description="DNS, connect, TLS, and transfer times as a waterfall for each request. Pro."
+    href="/guide/features/network-performance-metrics/"
+  />
+  <LinkCard
+    title="JSON Tools"
+    description="Format, browse, and query JSON bodies with jq or JSONPath, and infer a schema."
+    href="/guide/features/json-tools/"
+  />
+  <LinkCard
+    title="Sessions & HAR Export"
+    description="Keep captures across restarts, record a test run, and share it as a HAR file."
+    href="/guide/features/sessions/"
+  />
+</CardGrid>
+
+## Mock and Change Traffic
+
+<CardGrid>
+  <LinkCard
+    title="Map Local"
+    description="Answer a request with a local file, an inline body, or another URL. Choose the status and headers."
+    href="/guide/features/map-local/"
+  />
+  <LinkCard
+    title="Breakpoints"
+    description="Pause a request or a response, edit it, then let it continue."
+    href="/guide/features/breakpoints/"
+  />
+  <LinkCard
+    title="Block List"
+    description="Refuse matching requests with a 403, drop the connection, or hold it open."
+    href="/guide/features/block-list/"
+  />
+  <LinkCard
+    title="Network Conditioning"
+    description="Add delays to requests and responses to test slow networks."
+    href="/guide/features/network-conditioning/"
+  />
+  <LinkCard
+    title="Scripting"
+    description="Change matching requests and responses with small Rhai scripts."
+    href="/guide/features/scripting/"
+  />
+  <LinkCard
+    title="Repeat Requests"
+    description="Send a captured request again, as it was or with your changes."
+    href="/guide/features/repeat-requests/"
+  />
+  <LinkCard
+    title="Diff Requests"
+    description="Compare two requests side by side to see what changed."
+    href="/guide/features/diff-requests/"
+  />
+</CardGrid>
+
+## Organize and Share Your Setup
+
+<CardGrid>
+  <LinkCard
+    title="Workspaces"
+    description="Keep the rules for each project or environment apart."
+    href="/guide/features/workspaces/"
+  />
+  <LinkCard
+    title="Scenarios"
+    description="Save the rules for one test case as a file you can commit and share. Export is Pro."
+    href="/guide/features/scenarios/"
+  />
+  <LinkCard
+    title="Pass-Through Containment"
+    description="Refuse every request no mock answered, so a test cannot pass on real traffic by accident."
+    href="/guide/features/pass-through/"
+  />
+</CardGrid>
+
+## AI
+
+<CardGrid>
+  <LinkCard
+    title="AI Inspector"
+    description="Read OpenAI and Anthropic API calls as a conversation: instructions, messages, tools, and token usage."
+    href="/guide/features/ai-inspector/"
+  />
+  <LinkCard
+    title="MCP Integration"
+    description="Let Claude Code, Codex, Cursor, or GitHub Copilot read traffic, write mocks, and replay requests. Pro."
+    href="/guide/guides/mcp-integration/"
+  />
+  <LinkCard
+    title="Agent Skills"
+    description="Ready-made skills that teach an AI agent how to check the connection, inspect traffic, and build mocks."
+    href="/guide/guides/agent-skills/"
+  />
+</CardGrid>
+
+## Devices, CI, and Monitoring
+
+<CardGrid>
+  <LinkCard
+    title="Remote Devices"
+    description="Capture traffic from an iPhone, an iPad, or an Android device on your network."
+    href="/guide/guides/remote-devices/"
+  />
+  <LinkCard
+    title="iOS Simulator"
+    description="Install the certificate in a simulator and tell two simulators apart."
+    href="/guide/guides/ios-simulator/"
+  />
+  <LinkCard
+    title="Android Emulator"
+    description="Route an Android Virtual Device through WePROXA and trust its certificate."
+    href="/guide/guides/android-emulator/"
+  />
+  <LinkCard
+    title="Headless CLI"
+    description="Run the proxy in a CI job with your Scenarios, a HAR file, a report, and checks that fail the job."
+    href="/guide/guides/headless-cli/"
+  />
+  <LinkCard
+    title="Network Health Monitoring"
+    description="Get an alert when the proxy stops or another app changes the system proxy."
+    href="/guide/features/network-health/"
+  />
+</CardGrid>

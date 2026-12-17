@@ -1,0 +1,213 @@
+---
+// One card per operating system. A script marks the card for the visitor's computer;
+// every card stays visible, so a wrong guess costs nothing.
+import { Code, Icon, LinkButton } from '@astrojs/starlight/components';
+import { APP_VERSION, MICROSOFT_STORE_URL, downloadLinks } from '../../data/site.mjs';
+
+const links = downloadLinks();
+const notesHref = `/blog/release-v${APP_VERSION.replaceAll('.', '-')}/`;
+const installScript = 'curl -fsSL https://weproxa.com/i | bash';
+---
+
+<div class="download not-content">
+  <p class="download__version">
+    Latest version: <strong>{APP_VERSION}</strong> · <a href={notesHref}>Release notes</a>
+  </p>
+
+  <p class="download__mobile" data-download-mobile hidden>
+    WePROXA is a desktop app. To see a phone's or tablet's traffic, install it on a computer and
+    follow <a href="/guide/guides/remote-devices/">Remote Devices</a>.
+  </p>
+
+  <div class="download__grid">
+    <article class="download__card" data-os="mac">
+      <span class="download__badge" data-download-badge>For this computer</span>
+      <h2><Icon name="apple" size="1.5rem" /> macOS</h2>
+      <p class="download__requirements">macOS 11 Big Sur or later. Apple Silicon and Intel.</p>
+      <LinkButton href={links.macAppleSilicon} icon="download" iconPlacement="start">
+        Download for Apple Silicon
+      </LinkButton>
+      <p class="download__more">
+        Or <a href={links.macIntel}>Intel</a> · <a href={links.macUniversal}>Universal</a> (.dmg)
+      </p>
+      <p class="download__label">Or install from Terminal:</p>
+      <Code code={installScript} lang="sh" wrap />
+      <a class="download__guide" href="/guide/getting-started/installation/">macOS installation guide →</a>
+    </article>
+
+    <article class="download__card" data-os="windows">
+      <span class="download__badge" data-download-badge>For this computer</span>
+      <h2><Icon name="seti:windows" size="1.5rem" /> Windows</h2>
+      <p class="download__requirements">Windows 10 or 11, 64-bit.</p>
+      <LinkButton href={MICROSOFT_STORE_URL} icon="external" iconPlacement="start">
+        Get it from Microsoft Store
+      </LinkButton>
+      <p class="download__more">The Store keeps WePROXA up to date.</p>
+      <p class="download__label">Or install from Command Prompt:</p>
+      <Code code="winget install weproxa" lang="powershell" wrap />
+      <a class="download__guide" href="/guide/getting-started/installation-windows/">Windows installation guide →</a>
+    </article>
+
+    <article class="download__card" data-os="linux">
+      <span class="download__badge" data-download-badge>For this computer</span>
+      <h2><Icon name="linux" size="1.5rem" /> Linux <span class="download__preview">Preview</span></h2>
+      <p class="download__requirements">x86_64 or ARM64, glibc 2.35 or newer: Ubuntu 22.04 or later, Debian 12, or Fedora.</p>
+      <p class="download__label">Install from a terminal:</p>
+      <Code code={installScript} lang="sh" wrap />
+      <p class="download__label">Or download a package:</p>
+      <ul class="download__packages">
+        <li>x86_64: <a href={links.linuxDebX64}>.deb</a> · <a href={links.linuxRpmX64}>.rpm</a></li>
+        <li>ARM64: <a href={links.linuxDebArm64}>.deb</a> · <a href={links.linuxRpmArm64}>.rpm</a></li>
+      </ul>
+      <a class="download__guide" href="/guide/getting-started/installation-linux/">Linux installation guide →</a>
+    </article>
+  </div>
+</div>
+
+<script>
+  type NavigatorWithHints = Navigator & { userAgentData?: { platform?: string; mobile?: boolean } };
+
+  function detectOs(): 'mac' | 'windows' | 'linux' | 'mobile' | undefined {
+    const nav = navigator as NavigatorWithHints;
+    const agent = navigator.userAgent;
+    if (nav.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(agent)) {
+      return 'mobile';
+    }
+    const platform = `${nav.userAgentData?.platform ?? ''} ${navigator.platform} ${agent}`;
+    if (/Mac/i.test(platform)) return 'mac';
+    if (/Win/i.test(platform)) return 'windows';
+    if (/Linux|X11/i.test(platform)) return 'linux';
+    return undefined;
+  }
+
+  const os = detectOs();
+  if (os === 'mobile') {
+    document.querySelector<HTMLElement>('[data-download-mobile]')?.removeAttribute('hidden');
+  } else if (os) {
+    document.querySelector(`.download__card[data-os="${os}"]`)?.setAttribute('data-recommended', '');
+  }
+</script>
+
+<style>
+  .download__version,
+  .download__mobile {
+    margin: 0 0 2.25rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .download__mobile {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 0.75rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+  }
+
+  .download__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .download__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .download__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-gray-6);
+    min-width: 0;
+  }
+
+  .download__card[data-recommended] {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 4px 24px color-mix(in srgb, var(--sl-color-accent), transparent 80%);
+  }
+
+  .download__badge {
+    display: none;
+    position: absolute;
+    top: -0.75rem;
+    left: 1.5rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999rem;
+    background: var(--sl-color-accent);
+    color: #fff;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+  }
+
+  .download__card[data-recommended] .download__badge {
+    display: inline-block;
+  }
+
+  .download__card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-2xl);
+  }
+
+  .download__preview {
+    padding: 0.0625rem 0.4375rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 0.375rem;
+    color: var(--sl-color-text-accent);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .download__card p,
+  .download__card ul {
+    margin: 0;
+  }
+
+  .download__requirements,
+  .download__more,
+  .download__packages {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .download__label {
+    margin-top: 0.25rem !important;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  .download__packages {
+    padding-left: 1.25rem;
+  }
+
+  .download__card :global(.sl-link-button) {
+    align-self: flex-start;
+  }
+
+  .download__card :global(.expressive-code) {
+    margin: 0;
+  }
+
+  .download__guide {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .download__guide:hover {
+    text-decoration: underline;
+  }
+</style>

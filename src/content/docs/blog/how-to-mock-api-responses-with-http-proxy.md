@@ -13,7 +13,7 @@ excerpt: Learn how an HTTP/HTTPS debugging proxy can intercept requests, return 
 
 An API does not have to be finished—or even online—for you to build and test the application that calls it. An HTTP debugging proxy can intercept the real request and return a controlled response before the request reaches the server.
 
-**WePROXA is a native HTTP/HTTPS debugging proxy and API mocking tool for macOS and Windows.** Its Map Local feature can replace a matching API response with a local file, an inline body, or another remote resource. You choose the status code, headers, and body without changing the application URL or adding mock logic to the codebase.
+**WePROXA is a native HTTP/HTTPS debugging proxy and API mocking tool for macOS, Windows, and Linux.** Its Map Local feature can replace a matching API response with a local file, an inline body, or another remote resource. You choose the status code, headers, and body without changing the application URL or adding mock logic to the codebase.
 
 This guide explains when proxy-based API mocking is useful and shows how to create and verify a mock response in WePROXA.
 
@@ -214,7 +214,7 @@ WePROXA is an HTTP/HTTPS proxy debugger with API mocking features. It captures a
 
 ### Which platforms does WePROXA support?
 
-WePROXA is available for macOS and Windows. It can also capture traffic from remote phones and tablets when they use the computer running WePROXA as their network proxy.
+WePROXA is available for macOS, Windows, and Linux ([download it here](/download/)). It can also capture traffic from remote phones and tablets when they use the computer running WePROXA as their network proxy.
 
 ## Start with one real request
 

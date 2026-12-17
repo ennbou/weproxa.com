@@ -1,0 +1,18 @@
+---
+import JsonLd from '../seo/JsonLd.astro';
+import { faqPage } from '../../data/structured-data.mjs';
+import { PRICING_FAQ } from './faq';
+---
+
+<div class="pricing-faq">
+  {
+    PRICING_FAQ.map((item) => (
+      <>
+        <h3>{item.question}</h3>
+        <p set:html={item.answer} />
+      </>
+    ))
+  }
+</div>
+
+<JsonLd data={faqPage(PRICING_FAQ)} />

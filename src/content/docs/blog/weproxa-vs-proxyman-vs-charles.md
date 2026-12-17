@@ -9,32 +9,33 @@ tags:
 excerpt: A side-by-side look at price, free tiers, platforms, and workflow differences between WePROXA, Proxyman, and Charles.
 ---
 
-:::note[Update, December 2026]
-WePROXA Pro now costs $3 a month, $15 a year, or $50 once for a lifetime license, and one license works on 2 devices. The WePROXA prices below are the ones from September 2026. See [Pricing](/pricing/) for the current plans.
+:::note[Updated December 2026]
+This post now shows WePROXA's current prices and its Linux version. Proxyman's and Charles's prices are the ones we checked on 12 September 2026. See [Pricing](/pricing/) for WePROXA's current plans.
 :::
 
-We make WePROXA, so read this as an interested comparison rather than a neutral one. Every price and limit below comes from the vendor's own pricing or license page, checked on 12 September 2026. Where Charles or Proxyman is the better pick, this post says so.
+We make WePROXA, so read this as an interested comparison rather than a neutral one. Every price and limit below comes from the vendor's own pricing or license page. Where Charles or Proxyman is the better pick, this post says so.
 
 All three tools do the same core job. They sit between your app and the network, decrypt HTTPS with a local certificate authority, and show you what was actually sent and returned. If all you need is to read traffic, any of them will do. The real differences are price, what the free tier lets you build, and how each app handles a debugging setup you want to reuse tomorrow.
 
 ## Short answer
 
-- Choose Charles if you work on Linux, or your team already has licenses and years of habits built around it.
-- Choose Proxyman if you also capture from iOS or Android with their companion apps, if you need Linux, or if you want a team plan with cloud sharing.
-- Choose WePROXA if you work on macOS or Windows, want the cheapest paid license, and want to save a whole debugging setup as a file you can commit next to the code it mocks.
+- Choose Charles if your team already has licenses and years of habits built around it.
+- Choose Proxyman if you also capture from iOS or Android with their companion apps, or if you want a team plan with cloud sharing.
+- Choose WePROXA if you want the cheapest paid license, one app on macOS, Windows, and Linux, and a way to save a whole debugging setup as a file you can commit next to the code it mocks.
 
 ## Price and license
 
 | | WePROXA | Proxyman | Charles |
 | --- | --- | --- | --- |
-| Single license | $25 one time | $89 Standard, 1 device | $50 user license |
-| Next tier up | Contact us for volume | $99 Personal, 2 devices plus 2 mobile seats | $400 site license, $700 multi-site |
+| Single license | $3 a month, $15 a year, or $50 once for a lifetime license, 2 devices | $89 Standard, 1 device | $50 user license |
+| Next tier up | [Contact us](/contact/) for several licenses | $99 Personal, 2 devices plus 2 mobile seats | $400 site license, $700 multi-site |
 | Team plan | Not offered yet | From $99 per seat per year, or $12 per seat per month billed yearly, minimum 5 seats | Volume discounts at 5 and 10 licenses |
-| Updates included | 1 year | 1 year, then the version you have keeps working | All 5.x updates; the next major version costs 40% of the original price |
+| Updates included | While the subscription is active; every future update with a lifetime license | 1 year, then the version you have keeps working | All 5.x updates; the next major version costs 40% of the original price |
+| Free trial of the paid version | 3 days, no card needed | Trial with limits, see below | 30 days |
 
-Charles sells the license per user and lets you run it on a second machine within reason. Proxyman counts devices per seat. A WePROXA Pro license is active on one machine at a time, and you move it by deactivating in Settings before activating elsewhere.
+Charles sells the license per user and lets you run it on a second machine within reason. Proxyman counts devices per seat. A WePROXA Pro license is active on 2 devices at a time, and you move it by deactivating it in Settings on one device before you activate it on another.
 
-One number worth naming plainly: WePROXA Pro is $25 against $50 for Charles and $89 for Proxyman Standard. That is the whole reason a lot of people try it.
+One number worth naming plainly: WePROXA Pro is $15 a year, or $50 once for a lifetime license. Charles costs $50 and Proxyman Standard costs $89. That is the whole reason a lot of people try it.
 
 ## What you get without paying
 
@@ -67,7 +68,7 @@ Charles runs on Windows, macOS, and Linux, and needs a Java Runtime Environment 
 
 Proxyman is native on macOS and also ships Windows and Linux builds, plus separate iOS and Android capture apps.
 
-WePROXA is native on macOS and Windows only. The backend is Rust and the proxy is built on Hyper and Tokio. There is no Linux build, and if you need one, this is where the comparison ends for you.
+WePROXA runs on macOS, Windows, and Linux. The backend is Rust and the proxy is built on Hyper and Tokio. The Linux version is a preview: it ships `.deb` and `.rpm` packages for x86_64 and ARM64, and a few features are still missing. [Installation Linux](/guide/getting-started/installation-linux/#known-limitations) lists them.
 
 ## Where WePROXA works differently
 
@@ -91,7 +92,7 @@ Charles is the oldest of the three. If you search for how to capture traffic fro
 
 Proxyman ships dedicated iOS and Android apps for capturing on the device itself. WePROXA handles [remote devices](/guide/guides/remote-devices/) and the [iOS Simulator](/guide/guides/ios-simulator/), but there is no companion mobile app. Proxyman also sells a proper team plan with shared logs, synced rules, and cloud storage. We do not have one yet.
 
-Both of them run on Linux. We do not.
+Both of them have run on Linux for longer than we have. Our Linux version is still a preview.
 
 And both have been around longer than we have, with more users finding the rough edges first.
 
@@ -99,6 +100,6 @@ And both have been around longer than we have, with more users finding the rough
 
 Feature tables are a poor way to choose a debugging tool. Run one real broken request through each app instead.
 
-Install WePROXA, [capture your first HTTPS request](/blog/from-download-to-request-bodies/), then see how far the free tier gets you before anything asks for money. If it covers your work, keep using it for free. If you hit the limits, Pro is $25.
+[Download WePROXA](/download/), [capture your first HTTPS request](/blog/from-download-to-request-bodies/), then see how far the free tier gets you before anything asks for money. If it covers your work, keep using it for free. If you hit the limits, Pro is $3 a month or $15 a year, and you can try it free for 3 days.
 
 Prices and limits change. Check [Proxyman's pricing](https://proxyman.com/pricing) and [Charles's license page](https://www.charlesproxy.com/buy/) yourself before you buy, and tell us if anything here is out of date.

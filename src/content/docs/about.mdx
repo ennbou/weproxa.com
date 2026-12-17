@@ -1,0 +1,33 @@
+---
+title: About WePROXA
+description: What WePROXA is, how it is built, how it handles your traffic, and how it is paid for.
+template: splash
+head:
+  - tag: title
+    content: About WePROXA
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+WePROXA is an HTTP/HTTPS proxy debugger for macOS, Windows, and Linux. It shows what your apps send and receive, and lets you mock, pause, change, block, and replay that traffic. It is made for developers and testers who work on web, mobile, desktop, and AI apps.
+
+## How It Is Built
+
+WePROXA is a desktop app made with [Tauri](https://tauri.app/). The proxy and everything behind it are written in Rust, on Hyper and Tokio. The window is written in React. The same core runs on macOS, Windows, and Linux, and in `weproxa-cli`, the version without a window that runs in CI jobs.
+
+## Your Traffic Stays on Your Computer
+
+The traffic WePROXA captures is stored on your computer only. We have no servers that receive it. The certificate WePROXA uses to decrypt HTTPS is made on your computer, and its private key stays there.
+
+The app does send a few things, such as error reports, anonymous usage events, and license checks. The [Privacy Policy](/legal/privacy-policy/) lists each one.
+
+## How WePROXA Is Paid For
+
+WePROXA is free to download, and the free tier has no time limit. [WePROXA Pro](/pricing/) removes the limits and adds tools such as the MCP server for AI agents. Pro licenses pay for the work on WePROXA. [Freemius, Inc.](https://freemius.com/) sells them as our Merchant of Record.
+
+## Get in Touch
+
+Questions, ideas, and bug reports are all welcome. See [Contact](/contact/) for the best way to reach us.
+
+<LinkButton href="/download/" icon="download" iconPlacement="start">Download WePROXA</LinkButton>
+<LinkButton href="/contact/" variant="secondary">Contact us</LinkButton>

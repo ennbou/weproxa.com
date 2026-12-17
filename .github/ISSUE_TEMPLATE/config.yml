@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, team licenses, and billing
+    url: https://weproxa.com/contact/
+    about: Email us instead of opening a public issue. Never post a license key here.
+  - name: Security problems
+    url: https://weproxa.com/contact/#security-problems
+    about: Report security problems by email, not in a public issue.
+  - name: FAQ and troubleshooting
+    url: https://weproxa.com/guide/guides/troubleshooting/
+    about: Fixes for proxy, HTTPS, and certificate problems.

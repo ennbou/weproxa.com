@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
+import { SOCIAL_LINKS } from './src/data/site.mjs';
 
 const POSTHOG_KEY = process.env.PUBLIC_POSTHOG_KEY ?? 'phc_mdnC7GAxSmrei9bRcAo4fYkJUHq2sytfuhK6CLnvghPH';
 const POSTHOG_HOST = process.env.PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com';
@@ -21,6 +22,9 @@ posthog.init('${POSTHOG_KEY}', {
 	disable_session_recording: true,
 });`;
 
+const OG_IMAGE = 'https://weproxa.com/og-image.jpeg?v=2';
+const OG_IMAGE_ALT = 'WePROXA: HTTP/HTTPS proxy debugger for macOS, Windows, and Linux';
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://weproxa.com',
@@ -32,6 +36,8 @@ export default defineConfig({
 			components: {
 				Banner: './src/components/Banner.astro',
 				Footer: './src/components/Footer.astro',
+				Header: './src/components/Header.astro',
+				Hero: './src/components/Hero.astro',
 			},
 			logo: {
 				src: '/public/favicon.svg',
@@ -43,23 +49,27 @@ export default defineConfig({
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
 				{ tag: 'meta', attrs: { property: 'og:site_name', content: 'WePROXA' } },
 				{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
-				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://weproxa.com/og-image.jpeg' } },
+				// `?v=` makes X, LinkedIn, Slack, and Discord fetch the card again instead of a cached copy.
+				// Raise it each time public/og-image.jpeg changes (`pnpm og-image` makes it).
+				{ tag: 'meta', attrs: { property: 'og:image', content: OG_IMAGE } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: OG_IMAGE_ALT } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://weproxa.com/og-image.jpeg' } },
+				{ tag: 'meta', attrs: { name: 'twitter:site', content: '@WePROXA' } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: OG_IMAGE } },
+				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: OG_IMAGE_ALT } },
 				{ tag: 'script', content: posthogSnippet },
 			],
-			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/ennbou/weproxa.com' },
-				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/weproxa' },
-				{ icon: 'x.com', label: 'X', href: 'https://x.com/WePROXA' },
-			],
+			// Shown in the docs sidebar's menu on phones. The header and footer list them too.
+			social: SOCIAL_LINKS.map(({ icon, label, href }) => ({ icon, label, href })),
 			customCss: ['./src/styles/custom.css'],
 			plugins: [
 				starlightBlog({
 					title: 'Blog',
 					prefix: 'blog',
+					// The site header (src/components/Header.astro) links to the blog itself.
+					navigation: 'none',
 					rss: false,
 					authors: {
 						weproxa: {

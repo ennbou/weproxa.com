@@ -1,28 +1,42 @@
 ---
+// The site-wide banner names the newest release, read from the newest
+// `blog/release-v*` post, so it moves on by itself when a release post is added.
+// A post's `highlight` frontmatter gives the banner's line; its excerpt is the fallback.
 import { Icon } from '@astrojs/starlight/components';
+import { getLatestRelease } from '../data/releases';
+
 const { banner } = Astro.locals.starlightRoute.entry.data;
+const release = await getLatestRelease();
 ---
 
-<aside class="announcement-banner" aria-label="Linux support announcement" data-pagefind-ignore>
-  <div class="announcement-banner__inner">
-    <div class="announcement-banner__message">
-      <span class="announcement-banner__icon">
-        <Icon name="linux" size="1.5rem" />
-      </span>
-      <div class="announcement-banner__copy">
-        <div class="announcement-banner__heading">
-          <strong>Linux support is here</strong>
-          <span class="announcement-banner__badge">Preview</span>
+{
+  release && (
+    <aside
+      class="announcement-banner"
+      aria-label={`WePROXA ${release.version} release`}
+      data-pagefind-ignore
+    >
+      <div class="announcement-banner__inner">
+        <div class="announcement-banner__message">
+          <span class="announcement-banner__icon">
+            <Icon name="rocket" size="1.5rem" />
+          </span>
+          <div class="announcement-banner__copy">
+            <div class="announcement-banner__heading">
+              <strong>WePROXA {release.version} is out</strong>
+              <span class="announcement-banner__badge">New</span>
+            </div>
+            <p>{release.highlight}</p>
+          </div>
         </div>
-        <p>WePROXA 3.11.0 · .deb &amp; .rpm · x86_64 &amp; ARM64</p>
+        <a class="announcement-banner__link" href={release.href}>
+          See what's new
+          <Icon name="right-arrow" class="announcement-banner__arrow" />
+        </a>
       </div>
-    </div>
-    <a class="announcement-banner__link" href="/guide/getting-started/installation-linux/">
-      Install on Linux
-      <Icon name="right-arrow" class="announcement-banner__arrow" />
-    </a>
-  </div>
-</aside>
+    </aside>
+  )
+}
 
 {banner && <div class="sl-banner" data-pagefind-ignore set:html={banner.content} />}
 

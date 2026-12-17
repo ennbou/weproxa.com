@@ -7,7 +7,7 @@ tags:
   - guide
   - getting-started
   - https
-excerpt: Download WePROXA, capture your first HTTP and HTTPS traffic, and inspect complete request and response bodies on macOS or Windows.
+excerpt: Download WePROXA, capture your first HTTP and HTTPS traffic, and inspect complete request and response bodies on macOS, Windows, or Linux.
 ---
 
 When an API call fails, the browser console usually shows only part of the story. You still need to know what the app actually sent, what the server returned, and whether a proxy, cache, or client changed anything along the way.
@@ -18,7 +18,7 @@ WePROXA puts that exchange in one place. This walkthrough starts with a new inst
 
 By the end of this guide, you will have:
 
-- installed WePROXA on macOS or Windows;
+- installed WePROXA on macOS, Windows, or Linux;
 - started the local capture proxy;
 - trusted the local CA certificate for HTTPS inspection;
 - enabled SSL interception for one test host; and
@@ -48,6 +48,16 @@ winget install weproxa
 
 The [Windows installation guide](/guide/getting-started/installation-windows/) covers Store updates, proxy permissions, and certificate setup in more detail.
 
+### Linux
+
+Run this command in a terminal. It installs the `.deb` or `.rpm` package for your computer:
+
+```sh
+curl -fsSL https://weproxa.com/i | bash
+```
+
+The [Linux installation guide](/guide/getting-started/installation-linux/) lists the supported distributions and the features that are not on Linux yet.
+
 <!-- Screenshot file: docs/public/images/blog/getting-started/01-download-and-install.png -->
 ![WePROXA download options for macOS and Windows](/images/blog/getting-started/01-download-and-install.png)
 
@@ -55,7 +65,7 @@ The [Windows installation guide](/guide/getting-started/installation-windows/) c
 
 ## 2. Launch WePROXA and start the proxy
 
-Open WePROXA, then select the **play button** in the toolbar. The shortcut is `Command + P` on macOS and `Ctrl + P` on Windows.
+Open WePROXA, then select the **play button** in the toolbar. The shortcut is `Command + P` on macOS and `Ctrl + P` on Windows and Linux.
 
 WePROXA starts listening on its configured proxy port and configures the operating system proxy for supported apps. The default port is `4545`. Leave **Remote capture / LAN access** off for this first test; it is only needed when another device connects to your computer.
 

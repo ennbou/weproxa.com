@@ -1,0 +1,344 @@
+---
+// Replaces Starlight's header: adds the site's main links and a Download button, and a
+// menu for narrow windows. Starlight's own menu button exists only on pages with a
+// sidebar, so without this a phone had no way off the homepage but search.
+import { Icon } from '@astrojs/starlight/components';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { DOWNLOAD_PATH, NAV_LINKS, SOCIAL_LINKS } from '../data/site.mjs';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+
+type NavLink = (typeof NAV_LINKS)[number];
+const isCurrent = (link: NavLink) => {
+  if ('exclude' in link && link.exclude && path.startsWith(link.exclude)) {
+    return false;
+  }
+  const match = 'match' in link && link.match ? link.match : link.href;
+  return path.startsWith(match);
+};
+const links = NAV_LINKS.map((link) => ({ ...link, current: isCurrent(link) }));
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+  <div class="sl-flex print:hidden">
+    <Search />
+  </div>
+  <div class="sl-flex print:hidden right-group">
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <details class:list={['site-menu', { 'site-menu--sidebar': hasSidebar }]}>
+      <summary>
+        <Icon name="bars" class="site-menu__open" />
+        <Icon name="close" class="site-menu__close" />
+        <span>Menu</span>
+      </summary>
+      <div class="site-menu__panel">
+        <nav aria-label="Main">
+          <ul>
+            <li>
+              <a class="site-menu__download" href={DOWNLOAD_PATH}>
+                <Icon name="download" />
+                Download
+              </a>
+            </li>
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <ul class="site-menu__social">
+          {
+            SOCIAL_LINKS.map((social) => (
+              <li>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name={social.icon} />
+                  {social.short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </details>
+
+    <div class="theme-select">
+      <ThemeSelect />
+    </div>
+    <a class="download-button" href={DOWNLOAD_PATH}>
+      <Icon name="download" />
+      Download
+    </a>
+  </div>
+</div>
+
+<script>
+  // Close the menu on a click outside it, on Escape, and when a link in it is followed.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('details.site-menu')) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelector('.site-menu__panel')?.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        menu.open = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  /* Starlight's own header layout, kept so the title still lines up with the sidebar. */
+  .header {
+    display: flex;
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+  }
+
+  .right-group {
+    gap: 1rem;
+    align-items: center;
+  }
+
+  @media (min-width: 50rem) {
+    :global(:root[data-has-sidebar]) {
+      --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+    }
+    :global(:root:not([data-has-toc])) {
+      --__toc-width: 0rem;
+    }
+    .header {
+      --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+      --__main-column-fr: calc(
+        (
+            100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+              (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+              var(--sl-content-width)
+          ) / 2
+      );
+      display: grid;
+      grid-template-columns:
+        minmax(
+          calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+          auto
+        )
+        1fr
+        auto;
+      align-content: center;
+    }
+  }
+
+  /* Main links: in the bar on wide windows, in the menu otherwise. */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav ul,
+  .site-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .site-nav a {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--sl-color-white);
+  }
+
+  .site-nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--sl-color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  .site-menu {
+    position: relative;
+  }
+
+  /* Starlight's own menu button covers pages with a sidebar on phones. */
+  .site-menu--sidebar {
+    display: none;
+  }
+
+  .site-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-1);
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-menu summary:hover {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .site-menu summary:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 2px;
+  }
+
+  .site-menu :global(.site-menu__close),
+  .site-menu[open] :global(.site-menu__open) {
+    display: none;
+  }
+
+  .site-menu[open] :global(.site-menu__close) {
+    display: inline-block;
+  }
+
+  .site-menu__panel {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 0.75rem);
+    z-index: var(--sl-z-index-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 15rem;
+    padding: 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg-nav);
+    box-shadow: var(--sl-shadow-lg);
+  }
+
+  .site-menu__panel a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-1);
+    text-decoration: none;
+  }
+
+  .site-menu__panel a:hover,
+  .site-menu__panel a[aria-current='page'] {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+  }
+
+  .site-menu__panel a.site-menu__download {
+    justify-content: center;
+    margin-bottom: 0.25rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+  }
+
+  .site-menu__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-top: 0.75rem !important;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .site-menu__social a {
+    font-size: var(--sl-text-sm);
+  }
+
+  .theme-select,
+  .download-button {
+    display: none;
+  }
+
+  .download-button {
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4rem 0.875rem;
+    border-radius: 999rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .download-button:hover {
+    background: var(--sl-color-white);
+  }
+
+  @media (min-width: 50rem) {
+    .site-menu--sidebar {
+      display: block;
+    }
+    .theme-select,
+    .download-button {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .site-nav {
+      display: flex;
+    }
+    .site-menu,
+    .site-menu--sidebar {
+      display: none;
+    }
+  }
+</style>

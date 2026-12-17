@@ -7,6 +7,7 @@ tags:
   - release
   - changelog
 excerpt: WePROXA 3.14.0 adds the AI Inspector for model API calls, including Codex WebSocket turns, and marks those calls in the request list, Explorer, and filters.
+highlight: "New AI Inspector: read OpenAI and Anthropic API calls as a conversation, including Codex."
 ---
 
 WePROXA **3.14.0** reads the model API calls your apps and agents make. Open one and you see its instructions, conversation, tools, and token usage in one view, without reading the raw JSON.

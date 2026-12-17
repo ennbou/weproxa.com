@@ -1,23 +1,41 @@
 ---
-title: WePROXA — HTTP/HTTPS Proxy Debugger
-description: A powerful HTTP/HTTPS proxy debugger for macOS, Windows, and Linux. Inspect, modify, and replay network requests with an intuitive interface.
+title: HTTP/HTTPS Proxy Debugger for macOS, Windows, and Linux
+description: WePROXA is an HTTP/HTTPS proxy debugger for macOS, Windows, and Linux. Inspect, mock, and replay network requests, read AI model calls, and connect AI agents through MCP. Free to download.
 template: splash
+head:
+  - tag: title
+    content: WePROXA — HTTP/HTTPS Proxy Debugger for macOS, Windows, and Linux
+  - tag: meta
+    attrs:
+      property: og:title
+      content: WePROXA — HTTP/HTTPS Proxy Debugger for macOS, Windows, and Linux
 hero:
-  tagline: A powerful HTTP/HTTPS proxy debugger for macOS, Windows, and Linux. Inspect, modify, and replay network requests with an intuitive native interface.
+  title: Inspect, mock, and replay your app's HTTP traffic
+  tagline: WePROXA is a proxy debugger for macOS, Windows, and Linux. Read HTTPS requests in full, answer them with mocks, read AI model calls, and let AI agents work with your traffic through MCP. Free to download. Pro from $3 a month.
   image:
-    file: ../../assets/weproxa-hero.png
+    file: ../../assets/home/main-window.png
+    alt: The WePROXA main window with captured requests, a Map Local rule in the Explorer, and the request and response bodies of a POST request
   actions:
-    - text: Install WePROXA
-      link: /guide/getting-started/installation/
+    - text: Download free
+      link: /download/
       icon: download
       variant: primary
-    - text: Read the Guide
+    - text: See pricing
+      link: /pricing/
+      variant: secondary
+    - text: Read the docs
       link: /guide/getting-started/quick-start/
-      icon: open-book
-      variant: primary
+      icon: right-arrow
+      variant: minimal
 ---
 
 import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+import PricingTeaser from '../../components/home/PricingTeaser.astro';
+import Showcase from '../../components/home/Showcase.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { productGraph } from '../../data/structured-data.mjs';
+
+<JsonLd data={productGraph()} />
 
 ## Install from Terminal
 
@@ -50,6 +68,8 @@ import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/comp
   </TabItem>
 </Tabs>
 
+Prefer a file you can open? The [Download page](/download/) has the macOS `.dmg`, the Microsoft Store link, and the Linux `.deb` and `.rpm` packages.
+
 ## Why WePROXA?
 
 WePROXA is a **native proxy debugger for macOS, Windows, and Linux** built with Tauri, React, and Rust — designed for speed, clarity, and developer experience. Whether you're debugging API calls, testing mobile apps, or building integrations, WePROXA gives you full visibility into your HTTP traffic.
@@ -69,6 +89,9 @@ WePROXA is a **native proxy debugger for macOS, Windows, and Linux** built with 
   </Card>
   <Card title="Read AI Calls" icon="comment-alt">
     Read OpenAI and Anthropic API calls as a conversation: instructions, messages, tools, tool calls, and token usage. Works with gateways, local models, and Codex.
+  </Card>
+  <Card title="Connect AI Agents" icon="puzzle">
+    Let Claude Code, Codex, Cursor, or GitHub Copilot read captured traffic, write mocks, and replay requests through WePROXA's MCP server. Included in Pro.
   </Card>
   <Card title="Modify Traffic" icon="pencil">
     Set breakpoints to intercept and modify requests or responses before they're sent to the server or back to the client.
@@ -98,6 +121,16 @@ WePROXA is a **native proxy debugger for macOS, Windows, and Linux** built with 
     Run the proxy without a window with `weproxa-cli`. Serve your Scenarios to tests, save a HAR file and a report, and fail the job when a request was not mocked.
   </Card>
 </CardGrid>
+
+## See It in Action
+
+<Showcase />
+
+## Free to Start, Pro When You Need More
+
+The free tier has no time limit and covers everyday debugging. Pro removes every limit and adds the MCP server for AI agents. You can try Pro free for 3 days without a card.
+
+<PricingTeaser />
 
 ---
 

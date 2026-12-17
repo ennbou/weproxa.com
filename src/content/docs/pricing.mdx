@@ -1,21 +1,26 @@
 ---
 title: Pricing
-description: WePROXA pricing for macOS and Windows HTTP debugging. Free core tools, or Pro for $3 a month, $15 a year, or $50 once.
-tableOfContents: false
+description: WePROXA pricing for HTTP/HTTPS debugging on macOS, Windows, and Linux. Free core tools, or Pro for $3 a month, $15 a year, or $50 once.
+template: splash
 ---
 
 import { LinkCard } from '@astrojs/starlight/components';
 import FreemiusButton from '../../components/pricing/FreemiusButton.astro';
+import PricingFaq from '../../components/pricing/PricingFaq.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { productGraph } from '../../data/structured-data.mjs';
+
+<JsonLd data={productGraph()} />
 
 <div class="pricing-page">
   <section class="pricing-hero-panel">
     <div class="pricing-hero-copy">
-      <p class="pricing-eyebrow">Simple licensing for native macOS and Windows workflows</p>
+      <p class="pricing-eyebrow">Simple licensing for macOS, Windows, and Linux</p>
       <h2>Start free. Go Pro from $3 a month.</h2>
       <p class="pricing-lead">The free tier has real debugging tools with generous limits. Pro removes every limit. Pay <strong>$3 a month</strong>, <strong>$15 a year</strong>, or <strong>$50 once</strong> for a lifetime license. You can try Pro free for 3 days without a card. Freemius handles the checkout.</p>
 
       <div class="pricing-hero-pills">
-        <span>Native macOS and Windows app</span>
+        <span>macOS, Windows, and Linux</span>
         <span>One license, 2 devices</span>
         <span>3-day free trial</span>
       </div>
@@ -279,35 +284,7 @@ import FreemiusButton from '../../components/pricing/FreemiusButton.astro';
 
 ## Frequently Asked Questions
 
-### Is there a trial?
-Yes. You can try Pro free for 3 days, and you don't need a card or PayPal to start. When the trial ends, WePROXA goes back to the free tier unless you buy a license. The free tier itself has no time limit.
-
-### How do I activate my license?
-After you buy, Freemius emails you a license key. Go to **Settings → License** in WePROXA and enter the key to activate it.
-
-### Can I use my license on more than one computer?
-Yes. One Pro license can be active on 2 devices at the same time. To move it to a third computer, use **Settings → License → Deactivate** on one of the two first. The License settings show how many activations you have used. Contact us if you need licenses for a team.
-
-### Is Pro a subscription?
-The monthly and annual options are subscriptions. They renew automatically until you cancel. If you cancel, Pro stays active until the end of the period you paid for. Then WePROXA goes back to the free tier, and your rules and settings stay on your computer. The lifetime license is a single payment with no renewal.
-
-### How do I cancel a subscription?
-Use the link in your Freemius receipt email, or sign in to the [Freemius customer portal](https://users.freemius.com/). You can also email us at [contact@weproxa.com](mailto:contact@weproxa.com) and we will cancel it for you.
-
-### Do I get free updates?
-Yes. Monthly and annual licenses include every update while the subscription is active. A lifetime license includes every future update.
-
-### Can I get a refund?
-Yes, within 7 days of a payment, if a problem makes WePROXA unusable for you and we can't fix it. Email [contact@weproxa.com](mailto:contact@weproxa.com). We look at each request, and Freemius sends approved refunds back to the card or PayPal account you paid with.
-
-### Is the payment secure?
-Yes. [Freemius, Inc.](https://freemius.com/) is our [Merchant of Record](https://freemius.com/merchant-of-record/). Freemius processes the payment, sends the invoice, and handles sales tax. We never see or store your card details.
-
-### I bought WePROXA Pro through Lemon Squeezy. What changes for me?
-Your license keeps the terms it was sold with. It was a single payment that includes 1 year of updates from the purchase date. It works on one computer at a time, unless your purchase allowed more.
-
-### What are the free tier limits?
-The free tier includes core tools with generous limits: up to 5 Map Local rules, 10 Block List rules, 2 Breakpoint rules, 3 Network Conditioning rules, 2 Scripting rules, 1 workspace with up to 3 Scenarios, and 5 SSL interception hosts. Scenario import is included within those limits. Pro removes these limits and adds Scenario export, the advanced query builder with saved filters, network performance metrics, Map Local import/export, MCP integration, and the Blueprint color style.
+<PricingFaq />
 
 ## Explore More
 
@@ -323,8 +300,13 @@ The free tier includes core tools with generous limits: up to 5 Map Local rules,
     href="/guide/getting-started/installation-windows/"
   />
   <LinkCard
+    title="Installation Linux"
+    description="Install the .deb or .rpm package on Ubuntu, Debian, or Fedora."
+    href="/guide/getting-started/installation-linux/"
+  />
+  <LinkCard
     title="Features Overview"
     description="See how breakpoints, Map Local, replay, and filtering work in practice."
-    href="/guide/features/inspect-requests/"
+    href="/features/"
   />
 </div>

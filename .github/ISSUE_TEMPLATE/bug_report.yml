@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the WePROXA app or on weproxa.com does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Issues are public: do not paste license keys, tokens, cookies, or captured traffic that holds secrets.
+  - type: input
+    id: version
+    attributes:
+      label: WePROXA version
+      description: Shown in Settings → About, with the build commit next to it.
+      placeholder: 3.14.0 (abc1234)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux (x86_64)
+        - Linux (ARM64)
+        - The website, not the app
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: Operating system version
+      description: For Linux, also the distribution and desktop, such as Ubuntu 24.04 with GNOME.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A public URL, a mock server, or the command you ran helps most.
+      placeholder: |
+        1. Start the proxy
+        2. Run `curl -x http://127.0.0.1:4545 https://example.com`
+        3. ...
+    validations:
+      required: true

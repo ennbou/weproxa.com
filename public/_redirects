@@ -2,3 +2,13 @@
 /i/ /script.sh 302
 /cli /cli.sh 302
 /cli/ /cli.sh 302
+/docs /guide/getting-started/quick-start/ 301
+/docs/ /guide/getting-started/quick-start/ 301
+/guide /guide/getting-started/quick-start/ 301
+/guide/ /guide/getting-started/quick-start/ 301
+/changelog /blog/tags/changelog/ 302
+/changelog/ /blog/tags/changelog/ 302
+/teams /contact/ 302
+/teams/ /contact/ 302
+/support /contact/ 302
+/support/ /contact/ 302

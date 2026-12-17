@@ -1,0 +1,120 @@
+---
+// The homepage's short version of /pricing/. The full lists live on that page.
+import { LinkButton } from '@astrojs/starlight/components';
+import { DOWNLOAD_PATH, PRO_PRICING } from '../../data/site.mjs';
+
+const { monthly, annual, lifetime, trialDays, devices } = PRO_PRICING;
+---
+
+<div class="pricing-teaser not-content">
+  <article class="pricing-teaser__card">
+    <p class="pricing-teaser__kicker">Free</p>
+    <p class="pricing-teaser__price">$0 <span>no time limit</span></p>
+    <ul>
+      <li>Capture and inspect HTTP and HTTPS traffic</li>
+      <li>Repeat and edit requests</li>
+      <li>Map Local, Breakpoints, Block List, and Scripting, within free-tier rule limits</li>
+      <li>AI Inspector for model API calls</li>
+    </ul>
+    <LinkButton href={DOWNLOAD_PATH} variant="secondary" icon="download" iconPlacement="start">
+      Download free
+    </LinkButton>
+  </article>
+
+  <article class="pricing-teaser__card pricing-teaser__card--pro">
+    <p class="pricing-teaser__kicker">Pro</p>
+    <p class="pricing-teaser__price">
+      ${annual} <span>a year, or ${monthly} a month, or ${lifetime} once</span>
+    </p>
+    <ul>
+      <li>No limits on any rule, host, Workspace, or Scenario</li>
+      <li>MCP server, so AI agents like Claude Code, Codex, and Cursor can read and mock traffic</li>
+      <li>Advanced query builder, saved filters, and timing waterfall</li>
+      <li>One license for {devices} devices, with a {trialDays}-day free trial and no card needed</li>
+    </ul>
+    <LinkButton href="/pricing/" icon="right-arrow">See pricing</LinkButton>
+  </article>
+</div>
+
+<style>
+  .pricing-teaser {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 50rem) {
+    .pricing-teaser {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pricing-teaser__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .pricing-teaser__card--pro {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--sl-color-accent), transparent 85%);
+  }
+
+  .pricing-teaser p {
+    margin: 0;
+  }
+
+  .pricing-teaser__kicker {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .pricing-teaser__price {
+    color: var(--sl-color-white);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .pricing-teaser__price span {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-base);
+    font-weight: 400;
+  }
+
+  .pricing-teaser ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    flex-grow: 1;
+  }
+
+  .pricing-teaser li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--sl-color-gray-1);
+  }
+
+  .pricing-teaser li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+  }
+
+  .pricing-teaser :global(.sl-link-button) {
+    align-self: flex-start;
+  }
+</style>

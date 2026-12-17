@@ -20,7 +20,7 @@ This guide connects an AI client, diagnoses a real `503 Service Unavailable` res
 
 You need:
 
-- WePROXA running on the same macOS or Windows computer as the AI client;
+- WePROXA running on the same macOS, Windows, or Linux computer as the AI client;
 - an active WePROXA Pro license;
 - the proxy running and capturing HTTPS traffic; and
 - an MCP-capable client such as Codex, Claude Code, GitHub Copilot, or Cursor.
