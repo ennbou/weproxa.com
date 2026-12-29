@@ -15,11 +15,23 @@ WePROXA can capture HTTP/HTTPS traffic from iOS Simulator, making it easy to deb
 
 2. **Install the CA certificate** on the simulator — open **Settings → CA Certificate** and choose **Install to booted iOS Simulators**. It installs into **every booted simulator** at once. If one simulator rejects the certificate, the others still get it, and the message names successful installs and individual failures. Boot a simulator first; the button reports an error if none are running.
 
-3. **Configure the simulator proxy** — iOS Simulator respects the macOS system proxy settings. When WePROXA's system proxy is enabled, simulator traffic will flow through WePROXA automatically.
+3. **Configure the simulator proxy** — iOS Simulator respects the macOS system proxy settings. When WePROXA's system proxy is enabled, simulator traffic will flow through WePROXA automatically. To leave the Mac's proxy alone, see [Capture one Simulator without the system proxy](#capture-one-simulator-without-the-system-proxy).
 
 4. **Launch your app** in the simulator and start making network requests.
 
 </Steps>
+
+## Capture one Simulator without the system proxy
+
+The app uses the macOS system proxy, so it captures every Simulator and the Mac itself. For automated tests, or to run several Simulators with different mocks, use the [headless CLI](/guide/guides/headless-cli/#capture-one-ios-simulator) instead. It sends one Simulator's traffic through a run and changes nothing else on the Mac:
+
+```sh
+weproxa-cli headless --simulator <udid> \
+  --scenario checkout.weproxa-scenario.json --ssl-host api.example.com \
+  --ca-cert weproxa-ca.pem --ca-key weproxa-ca.key
+```
+
+The run also makes the Simulator trust its certificate. `xcrun simctl list devices booted` lists the udid of each booted Simulator.
 
 ## Viewing Simulator Traffic
 
