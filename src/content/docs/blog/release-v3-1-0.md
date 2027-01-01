@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.1.0 Release Notes
+description: WePROXA 3.1.0 adds isolated workspaces, live scripting diagnostics, expanded MCP controls, and safer Map Local workflows.
 date: 2026-07-01
 authors:
   - weproxa

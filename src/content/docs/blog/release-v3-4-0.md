@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.4.0 Release Notes
+description: WePROXA 3.4.0 adds remote Map Local sources, weproxa:// deep links, live URL pattern validation, per-rule activation, and compressed request-body editing in the Repeater.
 date: 2026-07-17
 authors:
   - weproxa

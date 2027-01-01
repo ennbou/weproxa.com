@@ -1,5 +1,6 @@
 ---
 title: Introducing WePROXA
+description: Meet WePROXA — a powerful, native HTTP/HTTPS proxy debugger built for macOS with Tauri, React, and Rust.
 date: 2025-01-15
 authors:
   - weproxa
@@ -30,6 +31,6 @@ Debugging network traffic is a fundamental part of modern development. Whether y
 
 ## Try It Today
 
-[Download WePROXA](https://files.weproxa.com/1.0.0/WePROXA_1.0.0_aarch64.dmg) and start debugging your HTTP traffic in minutes. Check out our [Quick Start guide](/guide/getting-started/quick-start/) to get up and running.
+[Download WePROXA](/download/) and start debugging your HTTP traffic in minutes. Check out our [Quick Start guide](/guide/getting-started/quick-start/) to get up and running.
 
 We'd love to hear your feedback — [open an issue on GitHub](https://github.com/ennbou/weproxa.com/issues) or reach out to us!

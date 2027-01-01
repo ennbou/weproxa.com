@@ -80,6 +80,12 @@ WePROXA does not identify people or accounts in PostHog and does not create pers
 
 Desktop analytics and feature-flag requests do **not** include intercepted request or response URLs, headers, bodies, cookies, local file paths, certificate material, license keys, or customer email addresses.
 
+### App Updates and Headless CLI
+
+On macOS and Linux, the desktop app checks for updates by requesting release metadata from `files.weproxa.com` or `files2.weproxa.com` (hosted on Cloudflare R2). On Windows, updates are handled by the Microsoft Store.
+
+The headless CLI (`weproxa-cli`) does not send analytics or crash reports. It contacts the release server only when you explicitly run `weproxa-cli update`.
+
 ## Data We Do NOT Collect
 
 - Your intercepted HTTP/HTTPS traffic
@@ -97,6 +103,7 @@ Desktop analytics and feature-flag requests do **not** include intercepted reque
 | Freemius | Payments, subscriptions, and licenses (Merchant of Record) | Name, email address, billing details, transaction information, license key, installation identifier |
 | Lemon Squeezy | Licenses bought before the move to Freemius | License key, installation identifier |
 | PostHog | Desktop app analytics and feature flags | Anonymous install/session IDs, selected usage events, and app/platform metadata |
+| Cloudflare R2 | Release downloads and update checks | Standard HTTP request metadata (IP address, user agent) |
 
 Each service operates under its own privacy policy.
 

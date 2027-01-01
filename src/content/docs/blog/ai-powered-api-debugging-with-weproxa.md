@@ -1,5 +1,6 @@
 ---
 title: "AI-Powered API Debugging with WePROXA: Two Real Workflows"
+description: Connect an AI coding agent to WePROXA, diagnose a real captured API failure, and replace it with a verified local mock.
 date: 2026-09-12
 authors:
   - weproxa
@@ -31,7 +32,7 @@ If you have not captured traffic yet, start with [From Download to Request Bodie
 
 Open **Settings → MCP Server**, keep **Hide sensitive data** enabled, and select **Start**.
 
-The AI client launches the installed `weproxa-mcp` helper over standard input and output. The helper connects to WePROXA through a private Unix socket on macOS or named pipe on Windows. There is no TCP URL or bearer token to configure.
+The AI client launches the installed `weproxa-mcp` helper over standard input and output. The helper connects to WePROXA through a private Unix socket on macOS and Linux or named pipe on Windows. There is no TCP URL or bearer token to configure.
 
 In a new terminal, verify that the helper command is registered:
 
@@ -39,7 +40,7 @@ In a new terminal, verify that the helper command is registered:
 weproxa-mcp --version
 ```
 
-If the command is missing, use **Install / repair** in the MCP settings on macOS, or repair the installation or app execution alias on Windows. The [MCP troubleshooting guide](/guide/guides/mcp-integration/#command-not-found) covers both platforms.
+If the command is missing, use **Install / repair** in the MCP settings on macOS, repair the installation or app execution alias on Windows, or reinstall the `.deb`/`.rpm` package on Linux (which installs `/usr/bin/weproxa-mcp`). The [MCP troubleshooting guide](/guide/guides/mcp-integration/#command-not-found) covers all three platforms.
 
 <!-- Screenshot file: docs/public/images/blog/ai-debugging/01-mcp-server-running.png -->
 ![WePROXA MCP server running with sensitive-data hiding enabled](/images/blog/ai-debugging/01-mcp-server-running.png)
@@ -143,7 +144,7 @@ body with the earlier 503 capture. Do not make any further changes.
 <!-- Screenshot file: docs/public/images/blog/ai-debugging/05-map-local-verified.png -->
 ![The mocked 200 response and Map Local attribution in WePROXA](/images/blog/ai-debugging/05-map-local-verified.png)
 
-![The mocked 200 response appear in WePROXA](/images/blog/ai-debugging/05-map-local-request.png)
+![The mocked 200 response appears in WePROXA](/images/blog/ai-debugging/05-map-local-request.png)
 
 *The Map Local marker proves that the local rule—not the origin—returned the new response.*
 

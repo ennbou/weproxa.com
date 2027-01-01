@@ -117,7 +117,7 @@ See [What license details does WePROXA show?](/guide/faq/#what-license-details-d
 
 ![WePROXA About settings](@assets/generated/screenshots/settings/about.png)
 
-About shows your version and the exact build commit next to it. Include both when you report a problem. It also links to WePROXA for the other platform (the Microsoft Store from macOS, the macOS install guide from Windows), and to WePROXA on LinkedIn and X.
+About shows your version and the exact build commit next to it. Include both when you report a problem. It also links Windows users to the macOS install guide and macOS/Linux users to the Microsoft Store, along with links to WePROXA on LinkedIn and X.
 
 ## Reset
 

@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.3.0 Release Notes
+description: WePROXA 3.3.0 adds script import/export, full CA certificate lifecycle management with trust guidance, a native workspace switcher, and richer request-list navigation.
 date: 2026-07-12
 authors:
   - weproxa

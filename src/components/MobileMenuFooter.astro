@@ -1,0 +1,62 @@
+---
+// Extends Starlight's mobile sidebar drawer footer with the main site links
+// (Download, Features, Changelog) that are not in starlight-sidebar-topics,
+// so phone visitors on docs and blog pages can still reach every top-level page.
+import Default from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { CHANGELOG_PATH, DOWNLOAD_PATH } from '../data/site.mjs';
+---
+
+<nav class="mobile-site-links" aria-label="Site">
+  <a class="mobile-site-links__download" href={DOWNLOAD_PATH}>
+    <Icon name="download" />
+    Download WePROXA
+  </a>
+  <div class="mobile-site-links__row">
+    <a href="/features/">Features</a>
+    <a href={CHANGELOG_PATH}>Changelog</a>
+  </div>
+</nav>
+
+<Default {...Astro.props}><slot /></Default>
+
+<style>
+  .mobile-site-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--sl-color-gray-6);
+  }
+
+  .mobile-site-links__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-site-links__row {
+    display: flex;
+    gap: 1rem;
+    padding-inline: 0.25rem;
+  }
+
+  .mobile-site-links__row a {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mobile-site-links__row a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

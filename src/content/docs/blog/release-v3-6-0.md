@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.6.0 Release Notes
+description: WePROXA 3.6.0 adds saved Advanced Filters, guided AI client connections, privacy-safe MCP traffic tools, a fully localized native macOS chrome, and new navigation shortcuts.
 date: 2026-07-29
 authors:
   - weproxa

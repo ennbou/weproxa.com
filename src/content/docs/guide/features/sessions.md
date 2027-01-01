@@ -93,7 +93,7 @@ HAR is an HTTP Archive format for exchanging captured requests, responses, and t
 1. Open a session's menu and choose **Export as HAR...**.
 2. Review **Remove sensitive data**, which is enabled by default.
 3. Click **Export...** and choose where to save the `.har` file.
-4. Use **Show in Finder** on macOS or **Show in Explorer** on Windows in the completion message to find the file.
+4. Use **Show in Finder** on macOS, **Show in Explorer** on Windows, or your file manager on Linux in the completion message to find the file.
 
 You can also export live traffic directly: right-click an app or host and choose **Export as HAR...**, or filter the request list and choose **Export N Shown Requests as HAR...**. Creating a session first is optional.
 

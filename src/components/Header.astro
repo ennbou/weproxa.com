@@ -82,6 +82,9 @@ const links = NAV_LINKS.map((link) => ({ ...link, current: isCurrent(link) }));
             ))
           }
         </ul>
+        <div class="site-menu__theme">
+          <ThemeSelect />
+        </div>
       </div>
     </details>
 
@@ -300,6 +303,11 @@ const links = NAV_LINKS.map((link) => ({ ...link, current: isCurrent(link) }));
     font-size: var(--sl-text-sm);
   }
 
+  .site-menu__theme {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
   .theme-select,
   .download-button {
     display: none;
@@ -325,6 +333,9 @@ const links = NAV_LINKS.map((link) => ({ ...link, current: isCurrent(link) }));
   @media (min-width: 50rem) {
     .site-menu--sidebar {
       display: block;
+    }
+    .site-menu__theme {
+      display: none;
     }
     .theme-select,
     .download-button {

@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.12.0 Release Notes
+description: WePROXA 3.12.0 brings headless proxy runs to CI, collapsible detail panes, and a more responsive capture view.
 date: 2026-11-05
 authors:
   - weproxa

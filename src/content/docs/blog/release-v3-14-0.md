@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.14.0 Release Notes
+description: WePROXA 3.14.0 adds the AI Inspector for model API calls, including Codex WebSocket turns, and marks those calls in the request list, Explorer, and filters.
 date: 2026-12-14
 authors:
   - weproxa

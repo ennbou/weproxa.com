@@ -65,9 +65,9 @@ WePROXA synchronizes the macOS window backdrop during size changes and reapplies
 
 WePROXA keeps up to 10,000 requests in memory. Large payload buffers plus thousands of rows can impact scrolling.
 
-- Click **Clear** (`⌘ K`) to drop old entries.
+- Click **Clear** (`⌘ K` on macOS, `Ctrl + K` on Windows and Linux) to drop old entries.
 - Use the [advanced filter](/guide/features/advanced-filtering/) to narrow the list to the traffic you care about.
-- Collapse the details panel (`⌘ J`) when not needed.
+- Collapse the details panel (`⌘ J` on macOS, `Ctrl + J` on Windows and Linux) when not needed.
 
 ## Requests Return 503 or 504 Under Tunnel Load
 
@@ -145,7 +145,7 @@ State files are written atomically — to a temporary sibling that is then renam
 
 ## Reset WePROXA to Defaults
 
-If WePROXA ends up in a confusing state, you can start fresh. Open **Settings** → **Reset** and choose **Reset all settings**. This clears every setting, preference, and workspace rule — theme, language, layout, proxy config, SSL hosts, MCP server state, breakpoints, Map Local, block list, throttling, and scripts — then restarts the app.
+If WePROXA ends up in a confusing state, you can start fresh. Open **Settings** → **Reset** and choose **Reset all settings**. This clears every setting, preference, and workspace rule — theme, language, layout, proxy config, upstream proxy, SSL hosts, MCP server state, breakpoints, Map Local, Map Remote, block list, throttling, and scripts — then restarts the app.
 
 Your **license**, **installed certificate**, **saved requests**, and [traffic Sessions](/guide/features/sessions/) are preserved. Active recordings stop when the app restarts. The reset cannot be undone, so WePROXA asks you to confirm first.
 

@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.8.0 Release Notes
+description: WePROXA 3.8.0 adds private token-free MCP connections, client-aware blocking, safer Map Local fixture editing, and stronger proxy reliability.
 date: 2026-08-30
 authors:
   - weproxa

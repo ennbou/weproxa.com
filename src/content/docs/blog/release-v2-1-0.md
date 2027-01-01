@@ -1,5 +1,6 @@
 ---
 title: WePROXA 2.1.0 Release Notes
+description: WePROXA 2.1.0 brings faster HTTPS connections with Happy Eyeballs, auto-start options, a query string filter, and several UI refinements.
 date: 2026-04-20
 authors:
   - weproxa

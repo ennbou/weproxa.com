@@ -42,7 +42,7 @@ If the upstream server does not support HTTP/2, WePROXA falls back to HTTP/1.1 a
 
 HTTPS interception works on a per-host basis. To start inspecting HTTPS traffic:
 
-1. **Understand certificate trust** — on macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/).
+1. **Understand certificate trust** — on macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). On Linux, see [Linux HTTPS Certificate Setup](/guide/guides/linux-https-certificate-setup/).
 2. **Add SSL hosts** — add the hosts you want to inspect to the SSL Interception Hosts list. See [SSL Interception](/guide/guides/ssl-interception/) for the two ways to do this.
 
 ## Viewing HTTPS Traffic
@@ -59,7 +59,7 @@ HTTPS requests appear in the request list just like HTTP requests. You can:
 ## Troubleshooting
 
 ### Certificate errors in browser
-Make sure the WePROXA CA certificate is trusted in your operating system's certificate store. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/).
+Make sure the WePROXA CA certificate is trusted in your operating system's certificate store. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). On Linux, see [Linux HTTPS Certificate Setup](/guide/guides/linux-https-certificate-setup/).
 
 ### Certificate errors for an IP address
 WePROXA certificates for an IP address name that address in an IP address entry, which every client accepts. If a client still refuses the certificate, check that the address is in your SSL hosts and that the client trusts the WePROXA CA. A CA made with `weproxa-cli ca create --only-hosts` can never sign for an IP address. See [Use a CA You Keep](/guide/guides/headless-cli/#use-a-ca-you-keep).

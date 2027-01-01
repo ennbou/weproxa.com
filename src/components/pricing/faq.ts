@@ -65,6 +65,6 @@ export const PRICING_FAQ: FaqItem[] = [
   {
     question: 'What are the free tier limits?',
     answer:
-      'The free tier includes core tools with generous limits: up to 5 Map Local rules, 10 Block List rules, 2 Breakpoint rules, 3 Network Conditioning rules, 2 Scripting rules, 1 workspace with up to 3 Scenarios, and 5 SSL interception hosts. Scenario import is included within those limits. Pro removes these limits and adds Scenario export, the advanced query builder with saved filters, network performance metrics, Map Local import/export, MCP integration, and the Blueprint color style.',
+      'The free tier includes core tools with generous limits: up to 5 Map Local rules, 3 Map Remote rules, 10 Block List rules, 2 Breakpoint rules, 3 Network Conditioning rules, 2 Scripting rules, 1 workspace with up to 3 Scenarios, and 5 SSL interception hosts. Scenario import is included within those limits. Pro removes these limits and adds Scenario export, the advanced query builder with saved filters, network performance metrics, Map Local import/export, MCP integration, and the Blueprint color style.',
   },
 ];

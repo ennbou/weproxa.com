@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.11.0 Release Notes
+description: WePROXA 3.11.0 adds a Linux preview, a global shortcut for milestones, MCP tools for traffic sessions and saved filters, and rule and filter match counts.
 date: 2026-10-26
 authors:
   - weproxa

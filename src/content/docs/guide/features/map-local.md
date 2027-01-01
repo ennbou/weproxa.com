@@ -108,7 +108,7 @@ Inline and sequence rules carry their responses directly inside the Scenario bun
 
 ## Status and Header Overrides
 
-Any rule, whatever its source, can override the status code and response headers the source produced. Overrides are applied **after** the source built its response, so they work identically for a local file, an inline body, and a remote URL.
+Any single-response rule (local file, inline body, or remote URL) can override the status code and response headers the source produced. Overrides are applied **after** the source built its response, so they work identically across all three sources. (**Sequence** rules configure status codes and response headers on each step instead.)
 
 - **Status Code** — must be between `100` and `599`. Leave it empty to keep whatever the source returned: `200` for an inline body or a plain local file, the status line of a file written in [HTTP response format](#http-response-format), or the upstream status for a remote URL.
 - **Response Headers** — each entry **replaces** a same-named header coming from the source (matched case-insensitively) rather than being appended next to it. Header names not listed are passed through unchanged.

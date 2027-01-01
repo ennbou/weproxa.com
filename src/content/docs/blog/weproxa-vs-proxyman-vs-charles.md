@@ -1,5 +1,6 @@
 ---
 title: "WePROXA vs Proxyman vs Charles: Picking an HTTP Debugging Proxy"
+description: A side-by-side look at price, free tiers, platforms, and workflow differences between WePROXA, Proxyman, and Charles.
 date: 2026-09-12
 authors:
   - weproxa
@@ -51,6 +52,7 @@ WePROXA's free tier is built for daily use. No time limit, no session cutoff, an
 | --- | --- | --- |
 | Session limit | None | None |
 | Map Local rules | 5 | 2 |
+| Map Remote rules | 3 | 2 |
 | Block List rules | 10 | 2 |
 | Breakpoint rules | 2 | 2 |
 | Network Conditioning rules | 3 | 2 |

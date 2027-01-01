@@ -144,13 +144,13 @@ If an older version saved the same host twice, WePROXA merges the copies when it
 
 ## Where SSL Rules Appear in the Sidebar
 
-- **SSL** — hosts with SSL interception enabled
+- **SSL Enabled** — hosts with SSL interception enabled
 - **SSL Enabled Apps** — apps with SSL interception enabled, grouped as app → host → path
 - **Apps** — all detected client applications, whether SSL is enabled or not
 
 ## Prerequisites
 
-Before SSL interception can decrypt HTTPS bodies, your device must trust the WePROXA Root CA certificate. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). For an Android Virtual Device, see [Android Emulator](/guide/guides/android-emulator/).
+Before SSL interception can decrypt HTTPS bodies, your device must trust the WePROXA Root CA certificate. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). On Linux, see [Linux HTTPS Certificate Setup](/guide/guides/linux-https-certificate-setup/). For an Android Virtual Device, see [Android Emulator](/guide/guides/android-emulator/).
 
 ## How WePROXA Trusts Upstream Servers
 
@@ -168,7 +168,7 @@ Completing the handshake after that warning records acceptance only for the exac
 No matching host or app SSL rule is enabled. Add the host, enable SSL for the client app, or both.
 
 ### Certificate errors after enabling SSL
-Make sure the WePROXA Root CA is trusted. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). On Android Emulator, confirm that the CA is installed in the user store and that the debug app trusts user CAs; see [Android Emulator](/guide/guides/android-emulator/).
+Make sure the WePROXA Root CA is trusted. On macOS, see [Certificate Trust](/guide/guides/certificate-trust/). On Windows, see [Windows HTTPS Certificate Setup](/guide/guides/windows-https-certificate-setup/). On Linux, see [Linux HTTPS Certificate Setup](/guide/guides/linux-https-certificate-setup/). On Android Emulator, confirm that the CA is installed in the user store and that the debug app trusts user CAs; see [Android Emulator](/guide/guides/android-emulator/).
 
 If a connection is labeled **Not decrypted: certificate rejected**, open its response pane for the explanation and **Learn more** link. The app may not trust WePROXA's certificate, or it may have closed the handshake early. See [Why does an app refuse the WePROXA certificate?](/guide/faq/#why-does-an-app-refuse-the-weproxa-certificate).
 

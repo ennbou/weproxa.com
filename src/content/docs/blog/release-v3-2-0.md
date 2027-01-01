@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.2.0 Release Notes
+description: WePROXA 3.2.0 deepens workspace rule management, adds request-inspection and JSON validation tools, expands remote setup guidance, and surfaces richer license details.
 date: 2026-07-10
 authors:
   - weproxa

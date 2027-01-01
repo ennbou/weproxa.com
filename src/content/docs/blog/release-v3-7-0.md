@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.7.0 Release Notes
+description: WePROXA 3.7.0 turns Map Local into a full fixture engine with inline bodies and request conditions, adds portable Scenario bundles with rule precedence, and lets AI clients author rules, replay requests, and control paused breakpoints.
 date: 2026-08-06
 authors:
   - weproxa

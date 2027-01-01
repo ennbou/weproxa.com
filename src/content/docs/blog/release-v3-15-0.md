@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.15.0 Release Notes
+description: WePROXA 3.15.0 adds Map Remote, Upstream Proxy, GraphQL operation matching, Gemini/Bedrock/MCP support and turn diffs in the AI Inspector, HAR import, No Caching, and new headless CLI workflows.
 date: 2027-01-01
 authors:
   - weproxa

@@ -1,5 +1,6 @@
 ---
 title: WePROXA 2.5.0 Release Notes
+description: WePROXA 2.5.0 adds cookie inspection, richer repeat responses, readable compressed WebSocket frames, and easier terminal proxy setup.
 date: 2026-05-13
 authors:
   - weproxa

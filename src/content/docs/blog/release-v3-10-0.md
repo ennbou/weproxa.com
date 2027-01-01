@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.10.0 Release Notes
+description: WePROXA 3.10.0 adds persistent traffic sessions, HAR export, capture milestones, portable Workspaces, and detached rule editors.
 date: 2026-10-09
 authors:
   - weproxa

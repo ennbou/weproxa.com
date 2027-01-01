@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.9.0 Release Notes
+description: WePROXA 3.9.0 adds a full JSON workbench, proactive network health monitoring, and smoother workspace and MCP plugin workflows.
 date: 2026-10-02
 authors:
   - weproxa

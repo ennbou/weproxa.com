@@ -9,7 +9,7 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 A run uses the same proxy, rules, and certificates as the app. It differs in a few ways:
 
-- It never changes the system proxy. You point each tool at it, or let [`weproxa-cli env`](#point-your-tools-at-the-run) do it.
+- It never changes the system proxy. You point each tool at it, or let [`weproxa-cli env`](#point-your-tools-at-the-run) do it. For an app in an iOS Simulator, use [`--simulator`](#capture-one-ios-simulator).
 - It needs no license. Every feature is available.
 - It starts with no saved state. Each run imports the Scenario or Workspace you give it.
 - Command-line flags apply to the run only. They never change your saved settings.
@@ -41,7 +41,7 @@ Two environment variables change what it does:
 In a CI job, pin the version, so every run gets the same files:
 
 ```sh
-curl -fsSL https://weproxa.com/cli | WEPROXA_CLI_VERSION=3.12.0 bash
+curl -fsSL https://weproxa.com/cli | WEPROXA_CLI_VERSION=3.15.0 bash
 ```
 
 On macOS, if the WePROXA app already installed its `weproxa-mcp` command, the script leaves that command in place. The app keeps it up to date.
@@ -59,7 +59,7 @@ weproxa-cli headless \
 When the proxy listens and the rules are active, the run prints one JSON line, the **ready line**, to standard output:
 
 ```json
-{"format":"weproxa.ready","version":1,"appVersion":"3.12.0","pid":41237,"port":4545,"proxyUrl":"http://127.0.0.1:4545","caCert":"/tmp/weproxa-Xk2b9q/certs/weproxy-ca.crt","caSpkiSha256":"jK9...=","mcpSocket":null}
+{"format":"weproxa.ready","version":1,"appVersion":"3.15.0","pid":41237,"port":4545,"proxyUrl":"http://127.0.0.1:4545","caCert":"/tmp/weproxa-Xk2b9q/certs/weproxy-ca.crt","caSpkiSha256":"jK9...=","mcpSocket":null,"simulator":null}
 ```
 
 Logs go to standard error, so standard output holds only this line. Wait for it before you send traffic: a request sent earlier could miss a rule.
@@ -72,6 +72,7 @@ Logs go to standard error, so standard output holds only this line. Wait for it 
 | `caCert` | The CA certificate file clients must trust for decrypted hosts |
 | `caSpkiSha256` | The SHA-256 hash of the CA's public key, in base64, for [Chrome](#browsers) |
 | `mcpSocket` | The MCP address with [`--mcp`](#let-an-ai-agent-drive-the-run), otherwise `null` |
+| `simulator` | The `udid`, `name`, and `os` of the Simulator with [`--simulator`](#capture-one-ios-simulator), otherwise `null` |
 | `controlUrl` | Base URL (`http://127.0.0.1:<port>`) of the [control endpoint](#control-endpoint), present only with `--control-port` |
 | `controlToken` | Per-run bearer token for the [control endpoint](#control-endpoint), present only with `--control-port` |
 
@@ -242,7 +243,13 @@ Make a CA once, trust it where you build the clients, and pass it to each run:
      --only-hosts api.example.com
    ```
 
-2. Trust `weproxa-ca.pem` where you build the clients: an image, a simulator snapshot, or an Android debug build.
+2. Trust `weproxa-ca.pem` where you build the clients: an image, an Android debug build, or an iOS Simulator. For a booted Simulator, run:
+
+   ```sh
+   weproxa-cli ca trust --ca-cert weproxa-ca.pem --simulator <udid>
+   ```
+
+   A run with [`--simulator`](#capture-one-ios-simulator) does this step itself.
 
 3. Store the key in a CI secret, not in the repository.
 
@@ -280,15 +287,72 @@ weproxa-cli headless --ca-cert company-ca.pem --ssl-host api.example.com
 
 With a `--data-dir`, the run imports the CA into that directory. Later runs on the same directory keep signing with it, and the CA WePROXA made for the directory stays beside it. The run refuses a CA it cannot use, before the proxy starts.
 
+## Capture One iOS Simulator
+
+`--simulator` sends the traffic of one booted iOS Simulator through the run. The Mac's proxy settings do not change, and neither does any other Simulator. It needs a Mac with Xcode.
+
+```sh
+weproxa-cli headless --simulator <udid> \
+  --scenario checkout.weproxa-scenario.json --ssl-host api.example.com \
+  --ca-cert weproxa-ca.pem --ca-key weproxa-ca.key
+```
+
+`--simulator` works with `weproxa-cli run` too, for example `weproxa-cli run --simulator booted --scenario checkout.weproxa-scenario.json --ssl-host api.example.com -- maestro test flow.yaml`.
+
+`xcrun simctl list devices booted` lists the udid (unique device ID) of each booted Simulator. When only one is booted, you can write `--simulator booted`.
+
+The run sets everything up before it prints the ready line:
+
+<Steps>
+
+1. It starts the proxy with your rules.
+
+2. It makes the Simulator trust the run's CA.
+
+3. It sets the proxy inside that Simulator.
+
+</Steps>
+
+So wait for the ready line, then start your app. If the app is already open, close it first. An open app can keep using connections it made before the run, and those go around the proxy.
+
+When the run stops, it closes the proxy first and then gives the Simulator its old settings back. This also happens when something kills the run, even with `kill -9`. The Simulator keeps trusting the CA until you erase it. Pass `--ca-cert` with [a CA you keep](#use-a-ca-you-keep). Without it, every run adds one more trusted CA to the Simulator.
+
+### Two Simulators at Once
+
+Each run takes one Simulator, and each Simulator takes one run. To test two cases at the same time, boot two Simulators and start two runs. `--port 0` gives each run a free port:
+
+```sh
+weproxa-cli headless --port 0 --simulator "$FIRST" --scenario happy.weproxa-scenario.json \
+  --ca-cert weproxa-ca.pem --ca-key weproxa-ca.key --ready-file first.ready &
+weproxa-cli headless --port 0 --simulator "$SECOND" --scenario errors.weproxa-scenario.json \
+  --ca-cert weproxa-ca.pem --ca-key weproxa-ca.key --ready-file second.ready &
+```
+
+A second run on a Simulator that is already in use exits with code `1`.
+
+### Requests iOS Makes on Its Own
+
+A Simulator's own services (iCloud, Siri, the News widget, and many more) also go through the run. They can make hundreds of requests in a minute. If the Scenario seals the proxy, they are refused like any other request, but `--fail-on-unmatched` does not count them and `--har` leaves them out. The report lists them apart, in `simulatorServiceDenials`.
+
+WePROXA tells them apart by the process that sends the request. Requests from your app count, and so do the pages of a web view. One case is not certain: iOS downloads files for apps and for itself in the same process. A download counts when the run can read it: over plain HTTP, or over HTTPS when the run decrypts its host. Otherwise it is listed with the services. So pass `--ssl-host` for the hosts your app downloads from.
+
+### Good to Know
+
+- `http://localhost` in the Simulator goes through the run, but `http://127.0.0.1` does not. A React Native app loads its code from `localhost:8081`. If the Scenario seals the proxy, add `localhost` to its [allow-list](/guide/features/pass-through/#host-allow-list).
+- Boot the Simulator before the run, and stop the run before you shut the Simulator down. Shutting it down or restarting it clears the proxy setting. The run then logs an error and exits with code `4`, because it may miss requests. Start a new run after that.
+- When the Mac's network changes, macOS can overwrite the Simulator's proxy setting. The run notices, sets it again, and logs a warning.
+- It works with iPhone and iPad Simulators on iOS 15 or newer. watchOS, tvOS, and visionOS Simulators are refused.
+
 ## Stop a Run
 
 Send `SIGINT`, `SIGTERM`, or `SIGHUP`. Pressing `Ctrl + C` sends `SIGINT`. When a run stops, it:
 
 1. Stops taking new connections and lets open requests finish.
-2. Stops the MCP server, if `--mcp` started one.
-3. Writes the HAR file.
-4. Judges the checks and writes the report.
-5. Deletes a temporary data directory.
+2. Gives the Simulator its old settings back, if `--simulator` changed them.
+3. Stops the MCP server, if `--mcp` started one.
+4. Writes the HAR file.
+5. Judges the checks and writes the report.
+6. Deletes a temporary data directory.
 
 A second signal quits at once, without this cleanup, with exit code `130`. A duplicate of the same signal arriving within 500 ms does not count as a second signal — so wrappers such as `npm run` or `pnpm run` that forward `Ctrl + C` twice still let the run finish writing its HAR and report files. A signal that arrives while the run starts lets the start finish, then stops the run without a ready line.
 
@@ -312,9 +376,10 @@ The report says what the run's rules and clients did:
 {
   "format": "weproxa.report",
   "version": 1,
-  "appVersion": "3.12.0",
+  "appVersion": "3.15.0",
   "startedAt": "2026-11-05T10:12:03Z",
   "endedAt": "2026-11-05T10:14:41Z",
+  "simulator": null,
   "traffic": {
     "complete": true,
     "requests": 128,
@@ -343,6 +408,7 @@ The report says what the run's rules and clients did:
 }
 ```
 
+- `simulator` names the Simulator of a run with [`--simulator`](#capture-one-ios-simulator). Such a run also has `simulatorServiceDenials`, which lists what containment refused to iOS's own services, with the `client` that asked.
 - `traffic` counts the run's requests. `complete` is `false` when the recording stopped early. `blocked` counts requests a Block rule or containment refused. `failed` counts requests that got no response although no rule refused them.
 - `rules` lists every rule of the final active Scenario with its hit count. `live` is `false` for a disabled rule, or a rule under a tool that is off. For [Map Local response sequences](/guide/features/map-local/#response-source), each rule also includes `sequenceHits`, an array of per-step match counts in sequence order.
 - `scenarios` lists every Scenario exercised during the run in first-seen order (merging repeated visits), with each Scenario's own `rules` and `shadowedRules`. When a run switches Scenarios via the [control endpoint](#control-endpoint) or MCP, `--fail-on-unused-rules` and `--fail-on-shadowed-rules` are judged across every exercised Scenario.
@@ -357,7 +423,7 @@ Each `--fail-on-*` flag makes the run exit with code `5` when its check fails. T
 
 | Flag | Fails when |
 |---|---|
-| `--fail-on-unmatched` | [Containment](/guide/features/pass-through/) refused a request. Under `denyUnmatched`, that is a request no Map Local rule answered. Under `denyAll`, it is any request to a host off the allow-list |
+| `--fail-on-unmatched` | [Containment](/guide/features/pass-through/) refused a request. Under `denyUnmatched`, that is a request no Map Local rule answered. Under `denyAll`, it is any request to a host off the allow-list. With `--simulator`, [requests iOS makes on its own](#requests-ios-makes-on-its-own) do not count |
 | `--fail-on-unused-rules` | A live rule of the active Scenario never matched |
 | `--fail-on-shadowed-rules` | A rule can never match, because an earlier rule always answers first. See [Verify a Scenario Actually Answers](/guide/features/scenarios/#verify-a-scenario-actually-answers) |
 | `--fail-on-cert-rejection` | A client refused WePROXA's certificate with a TLS alert |
@@ -372,10 +438,10 @@ Standard error and the report say which check failed and why.
 | Code | Meaning |
 |---|---|
 | `0` | Stopped by a signal and wrote every file it was asked for |
-| `1` | Could not start: an input, the import, the proxy port, or MCP failed |
+| `1` | Could not start: an input, the import, the proxy port, MCP, or the Simulator failed |
 | `2` | The command line is invalid |
 | `3` | Another WePROXA process is using the data directory |
-| `4` | An output is missing or incomplete, for example a HAR file that could not be written |
+| `4` | An output is missing or incomplete, for example a HAR file that could not be written. Also when the Simulator of `--simulator` left the run before it stopped |
 | `5` | A `--fail-on-*` check failed. This code wins over `4` |
 | `130` | A second signal quit at once, without cleanup |
 
@@ -502,5 +568,6 @@ Run `weproxa-cli <command> --help` for the full list of flags.
 | `weproxa-cli headless` | Runs the proxy until it gets a stop signal |
 | `weproxa-cli env` | Prints the variables that send a job's tools through a run |
 | `weproxa-cli ca create` | Creates a CA to keep, for `--ca-cert` and `--ca-key` |
+| `weproxa-cli ca trust` | Makes a booted iOS Simulator trust a CA |
 | `weproxa-cli update` | Updates `weproxa-cli` within its major version |
 | `weproxa-cli --version` | Prints the version |

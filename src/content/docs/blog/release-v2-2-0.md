@@ -1,5 +1,6 @@
 ---
 title: "WePROXA 2.2.0 Release Notes"
+description: "WePROXA 2.2.0 adds saved request snapshots, response downloads, PAC setup, app-based SSL targeting, and major performance wins across the proxy and UI."
 date: 2026-04-26
 authors:
   - weproxa

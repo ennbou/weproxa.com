@@ -29,7 +29,9 @@ const OG_IMAGE_ALT = 'WePROXA: HTTP/HTTPS proxy debugger for macOS, Windows, and
 export default defineConfig({
 	site: 'https://weproxa.com',
 	integrations: [
-		sitemap(),
+		sitemap({
+			filter: (page) => !page.endsWith('/activate/'),
+		}),
 		starlight({
 			title: 'WePROXA',
 			disable404Route: true,
@@ -38,6 +40,7 @@ export default defineConfig({
 				Footer: './src/components/Footer.astro',
 				Header: './src/components/Header.astro',
 				Hero: './src/components/Hero.astro',
+				MobileMenuFooter: './src/components/MobileMenuFooter.astro',
 			},
 			logo: {
 				src: '/public/favicon.svg',

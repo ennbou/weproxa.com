@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.0.0 Release Notes
+description: WePROXA 3.0.0 expands capture support to Windows, adds a persisted language selector, and improves TLS and window polish.
 date: 2026-06-17
 authors:
   - weproxa

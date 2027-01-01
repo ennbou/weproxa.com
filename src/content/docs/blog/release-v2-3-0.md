@@ -1,5 +1,6 @@
 ---
 title: WePROXA 2.3.0 Release Notes
+description: WePROXA 2.3.0 adds scripting, a standalone SSL manager, toolbar customization, richer Diff and Map Local workflows, and steadier proxy controls.
 date: 2026-05-04
 authors:
   - weproxa

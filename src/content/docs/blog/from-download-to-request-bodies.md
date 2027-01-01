@@ -1,5 +1,6 @@
 ---
 title: "From Download to Request Bodies: Your First WePROXA Capture"
+description: Download WePROXA, capture your first HTTP and HTTPS traffic, and inspect complete request and response bodies on macOS, Windows, or Linux.
 date: 2026-09-12
 authors:
   - weproxa
@@ -84,6 +85,7 @@ Open **Settings → CA Certificate**:
 
 - On **macOS**, select **Install to macOS** and complete the Keychain trust prompt.
 - On **Windows**, follow the in-app **Learn More** flow or the [Windows HTTPS certificate guide](/guide/guides/windows-https-certificate-setup/) to trust the certificate for the current user.
+- On **Linux**, select **Install & Trust** (or follow the [Linux HTTPS certificate guide](/guide/guides/linux-https-certificate-setup/)) to add the certificate to the system store and supported browsers.
 
 This is a one-time step unless you regenerate or remove the certificate. Keep the private key on your computer, and remove the CA from the system trust store when you no longer want HTTPS inspection.
 
@@ -129,7 +131,7 @@ Postman Echo returns a JSON description of the request it received. In WePROXA:
 
 A `GET` request normally has no body, so send a small `POST` request through WePROXA. If your proxy port is not `4545`, replace it in the command.
 
-On macOS:
+On macOS and Linux:
 
 ```sh
 curl --proxy http://127.0.0.1:4545 \

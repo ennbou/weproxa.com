@@ -108,5 +108,8 @@ export function isClientScope(value: string): value is ClientScope {
 }
 
 export function createMcpHandoffUrl(client: ClientTarget, scope: ClientScope): string {
+  if (client === 'generic') {
+    return 'weproxa://settings?section=mcpServer';
+  }
   return `weproxa://mcp/connect?client=${client}&scope=${scope}`;
 }

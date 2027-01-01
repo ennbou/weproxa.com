@@ -1,5 +1,6 @@
 ---
 title: WePROXA 2.0.0 Release Notes
+description: WePROXA 2.0.0 ships universal macOS builds, network timing metrics, custom proxy port, map local import/export, and more.
 date: 2026-04-16
 authors:
   - weproxa

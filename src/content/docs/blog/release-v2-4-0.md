@@ -1,5 +1,6 @@
 ---
 title: WePROXA 2.4.0 Release Notes
+description: WePROXA 2.4.0 adds WebSocket frame inspection, HTTP/2 interception, TLS passthrough hosts, and major proxy stability improvements.
 date: 2026-05-10
 authors:
   - weproxa

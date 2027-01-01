@@ -5,6 +5,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 <StarlightPage
   frontmatter={{
     title: '404 — Page Not Found',
+    description: 'The requested WePROXA page could not be found.',
     template: 'splash',
     hero: { title: '', tagline: '' },
   }}
@@ -24,8 +25,8 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
       <div class="nf-actions">
         <a href="/" class="nf-btn nf-btn-primary">Go to homepage</a>
-        <a href="/guide/getting-started/installation/" class="nf-btn nf-btn-ghost">
-          Open getting started
+        <a href="/guide/getting-started/quick-start/" class="nf-btn nf-btn-ghost">
+          Open quick start
         </a>
       </div>
     </div>
@@ -56,13 +57,13 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     min-height: clamp(26rem, 70vh, 42rem);
     padding: clamp(1rem, 4vw, 3rem);
     overflow: hidden;
-    border: 1px solid color-mix(in oklab, var(--sl-color-accent), transparent 78%);
+    border: 1px solid color-mix(in oklab, var(--sl-color-accent), transparent 72%);
     border-radius: 1.5rem;
     background:
-      radial-gradient(1200px 460px at 50% -90%, color-mix(in oklab, var(--sl-color-accent-high), transparent 76%), transparent),
-      linear-gradient(145deg, color-mix(in oklab, var(--sl-color-black), transparent 8%), color-mix(in oklab, var(--sl-color-black), transparent 0%));
+      radial-gradient(1200px 460px at 50% -90%, color-mix(in oklab, var(--sl-color-accent), transparent 80%), transparent),
+      var(--sl-color-gray-6);
     box-shadow:
-      0 28px 70px -36px color-mix(in oklab, var(--sl-color-black), transparent 40%),
+      0 28px 70px -36px rgba(0, 0, 0, 0.35),
       inset 0 1px 0 color-mix(in oklab, var(--sl-color-white), transparent 90%);
   }
 
@@ -72,8 +73,8 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(color-mix(in oklab, var(--sl-color-white), transparent 95%) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--sl-color-white), transparent 95%) 1px, transparent 1px);
+      linear-gradient(color-mix(in oklab, var(--sl-color-white), transparent 94%) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--sl-color-white), transparent 94%) 1px, transparent 1px);
     background-size: 30px 30px;
     mask-image: radial-gradient(circle at center, black 50%, transparent 90%);
     pointer-events: none;
@@ -86,8 +87,8 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     padding: clamp(1.1rem, 3vw, 2.2rem);
     text-align: center;
     border-radius: 1.25rem;
-    background: color-mix(in oklab, var(--sl-color-black), transparent 26%);
-    border: 1px solid color-mix(in oklab, var(--sl-color-white), transparent 88%);
+    background: color-mix(in oklab, var(--sl-color-bg), transparent 14%);
+    border: 1px solid var(--sl-color-gray-5);
     backdrop-filter: blur(4px);
     animation: card-in 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -97,7 +98,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font: 700 0.72rem/1.2 'Avenir Next Condensed', 'Segoe UI', sans-serif;
-    color: color-mix(in oklab, var(--sl-color-accent-high), white 15%);
+    color: var(--sl-color-text-accent);
   }
 
   .nf-code {
@@ -109,9 +110,9 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     letter-spacing: -0.03em;
     background: linear-gradient(
       160deg,
-      color-mix(in oklab, var(--sl-color-white), white 12%),
-      color-mix(in oklab, var(--sl-color-accent-high), white 14%) 45%,
-      color-mix(in oklab, var(--sl-color-accent), white 10%)
+      var(--sl-color-white),
+      var(--sl-color-text-accent) 50%,
+      var(--sl-color-accent)
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -122,7 +123,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   .nf-message {
     margin: 0.35rem auto 0;
     max-width: 38ch;
-    color: color-mix(in oklab, var(--sl-color-gray-2), white 18%);
+    color: var(--sl-color-gray-2);
     font: 500 clamp(1rem, 1.9vw, 1.12rem)/1.55 'Avenir Next', 'Segoe UI', sans-serif;
   }
 
@@ -152,20 +153,15 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
   }
 
   .nf-btn-primary {
-    color: var(--sl-color-black);
-    background:
-      linear-gradient(
-        135deg,
-        color-mix(in oklab, var(--sl-color-accent-high), white 24%),
-        color-mix(in oklab, var(--sl-color-accent), white 18%)
-      );
+    color: #ffffff;
+    background: var(--sl-color-accent);
     box-shadow: 0 12px 30px -16px color-mix(in oklab, var(--sl-color-accent), transparent 30%);
   }
 
   .nf-btn-ghost {
-    color: color-mix(in oklab, var(--sl-color-gray-1), white 26%);
-    border: 1px solid color-mix(in oklab, var(--sl-color-gray-2), transparent 68%);
-    background: color-mix(in oklab, var(--sl-color-black), transparent 22%);
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
   }
 
   .nf-orb {
@@ -182,7 +178,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     aspect-ratio: 1;
     left: max(-2rem, -4vw);
     top: max(-1.5rem, -3vw);
-    background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--sl-color-accent-high), white 22%), transparent 68%);
+    background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--sl-color-accent), transparent 65%), transparent 68%);
   }
 
   .nf-orb-two {
@@ -191,7 +187,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     right: max(-3rem, -6vw);
     bottom: max(-3.5rem, -6vw);
     animation-delay: -2.4s;
-    background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--sl-color-accent), white 18%), transparent 72%);
+    background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--sl-color-accent), transparent 70%), transparent 72%);
   }
 
   @keyframes card-in {

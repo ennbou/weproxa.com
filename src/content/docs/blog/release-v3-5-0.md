@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.5.0 Release Notes
+description: WePROXA 3.5.0 adds acceptance-criteria Scenarios, reusable Shared Rules, portable handoffs, contextual filters, and a more polished workspace.
 date: 2026-07-26
 authors:
   - weproxa

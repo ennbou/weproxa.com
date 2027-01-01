@@ -1,5 +1,6 @@
 ---
 title: WePROXA 3.13.0 Release Notes
+description: WePROXA 3.13.0 adds background app updates, imported CA certificates, per-device iOS Simulator traffic, and a tidier Explorer.
 date: 2026-11-26
 authors:
   - weproxa

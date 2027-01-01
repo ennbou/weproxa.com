@@ -357,8 +357,8 @@ launch_linux_app() {
     return
   fi
 
-  # Linux has no single-instance guard yet, so a second copy would start next
-  # to the old version instead of replacing it.
+  # Launching `weproxa` while an older copy is running would just focus the
+  # running process instead of starting the newly installed binary.
   if pgrep -u "$EUID" -x weproxa >/dev/null 2>&1; then
     log 'WePROXA is already running. Quit it and open it again to use the new version.'
     return
