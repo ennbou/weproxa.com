@@ -11,6 +11,7 @@ Success and error messages appear in the Settings window where you performed the
 |---|---|---|
 | **Appearance** | Tray icon, style, brightness, font size, language, toolbar buttons | [Appearance](#appearance) |
 | **Proxy Config** | Port, auto-start, terminal setup, TLS passthrough hosts | [Proxy Config](#proxy-config) |
+| **Upstream Proxy** | Forward outbound traffic through an HTTP or SOCKS5 proxy | [Upstream Proxy](#upstream-proxy) |
 | **Network health** | Health checks and alerts | [Network Health Monitoring](/guide/features/network-health/) |
 | **CA Certificate** | Certificate details, install, download, regenerate, remove, import your own CA | [CA Certificate](#ca-certificate) |
 | **Remote Access** | LAN proxy address, certificate setup page, PAC URL | [Remote Devices](/guide/guides/remote-devices/) |
@@ -39,6 +40,24 @@ Success and error messages appear in the Settings window where you performed the
 - **Auto-start proxy on launch** starts capture when WePROXA opens. See [Auto-start Behavior](/guide/getting-started/quick-start/#auto-start-behavior).
 - **Terminal** opens a terminal with the proxy variables already set, or copies them for your current shell. On Linux it only copies them, because Linux has no standard way to name your terminal app. See [Terminal Proxy Setup](/guide/getting-started/quick-start/#terminal-proxy-setup).
 - **TLS passthrough hosts** stay tunneled even when SSL interception covers a whole app. See [TLS Passthrough Hosts](/guide/guides/ssl-interception/#tls-passthrough-hosts).
+
+## Upstream Proxy
+
+Send the requests WePROXA forwards through another proxy — such as a corporate HTTP or SOCKS5 proxy — while your apps, browsers, and devices still connect to WePROXA as before.
+
+- **Use an upstream proxy** — turns forwarding on or off. Turning it off connects directly while keeping your saved host, port, login, and bypass rules for next time.
+- **Kind** — **HTTP** (`CONNECT` tunnels) or **SOCKS5**.
+- **Host** and **Port** — enter a hostname or IP address without a scheme (`http://` or `socks5://`) and a port from `1` to `65535`.
+- **Login** — optional **Username** and **Password**. Leave **Username** empty when the proxy requires no login. The password is stored locally in a file only your user account can read (`0600` on macOS and Linux) and is never shown again; a saved password is reused only while the host, port, and username stay the same.
+- **Bypass hosts** — destinations that connect directly instead of going through the upstream proxy, one per line: a domain (which also covers its subdomains), an IP address, or a CIDR range such as `10.0.0.0/8`. `localhost` and loopback addresses always connect directly.
+- **Test connection** — connects to `example.com:443` through the settings currently filled in without saving them. A passing test reports the round-trip time; a failure classifies the cause (host not found, connection refused, unreachable, timeout, login required or rejected, unsupported NTLM/Kerberos login, target refused, or protocol mismatch) with a hint and technical details.
+
+Changes apply to new connections when you click **Save** (or click **Revert** to discard unsaved edits).
+
+- When a proxied request fails to dial through the upstream proxy, WePROXA returns `502` (or `504` on timeout) with the same failure reason in the response body.
+- If your corporate proxy requires NTLM or Kerberos authentication, run a local proxy helper such as Cntlm or Px and point WePROXA at it.
+- WePROXA's own requests — Map Local remote URLs, license checks, and app updates — connect directly and do not use the upstream proxy.
+- Connected [MCP](/guide/guides/mcp-integration/#weproxa_proxy_status) clients can read the active upstream proxy configuration (without credentials) to help diagnose `502` errors, but cannot change it.
 
 ## CA Certificate
 
@@ -156,7 +175,7 @@ WePROXA registers the `weproxa://` URL scheme. Open one of these links in a brow
 
 A license key can contain characters such as `%`, `^`, `+`, or `;`. Encode the key in an activation link the way JavaScript's `encodeURIComponent` does, for example `%` as `%25` and `+` as `%2B`. Both activation link forms decode it.
 
-Section names are `theme` (Appearance), `proxy`, `networkHealth`, `certificate`, `remoteAccess`, `mcpServer`, `license`, `shortcuts`, `about`, and `reset`.
+Section names are `theme` (Appearance), `proxy`, `upstreamProxy`, `networkHealth`, `certificate`, `remoteAccess`, `mcpServer`, `license`, `shortcuts`, `about`, and `reset`.
 
 For `mcp/connect`, `client` is one of `vscode`, `cursor`, `codex`, `claude-code`, or `jetbrains`, and `scope` is `user` or `workspace`. The link only selects the setup to show. It never starts the MCP server or writes a configuration, and WePROXA ignores a link that carries any other field. See [Generate the configuration inside WePROXA](/guide/guides/mcp-integration/#generate-the-configuration-inside-weproxa).
 

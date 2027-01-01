@@ -3,7 +3,7 @@ title: Map Local
 description: Replace remote resources with local files for rapid development.
 ---
 
-Map Local lets you serve a **local file**, an **inline body written on the rule**, or an asset fetched from a **remote URL** in place of a remote resource, without changing your server or application code.
+Map Local lets you serve a **local file**, an **inline body written on the rule**, a **response sequence**, or an asset fetched from a **remote URL** in place of a remote resource, without changing your server or application code.
 
 ## How It Works
 
@@ -19,12 +19,13 @@ If the local file is not found, the request falls through and is forwarded to th
    - **Name** — a descriptive label for the rule
    - **URL Pattern** — a glob pattern to match URLs (e.g., `https://api.example.com/v1/*`)
    - **Method** — optionally restrict to a specific HTTP method (GET, POST, PUT, etc.), or leave as "Any" to match all methods
-4. Choose the **Response Source** — a local file, an inline body, or a remote URL (see [Response Source](#response-source)):
+4. Choose the **Response Source** — a local file, an inline body, a sequence, or a remote URL (see [Response Source](#response-source)):
    - **Local file** — **Browse** to select an existing file, **Create File** to save the current editor content as a new mock file, or leave the path empty and WePROXA creates a managed mock file for the rule when you save
    - **Inline body** — write the response body directly in the editor below; nothing is written to disk
+   - **Sequence** — define ordered responses with per-step status codes, headers, bodies, and repeat counts so successive matching calls receive different answers
    - **Remote URL** — enter an HTTP(S) URL and WePROXA fetches that asset on demand
-5. Optionally set a **Status Code** and **Response Headers** to override what the source returned (see [Status and Header Overrides](#status-and-header-overrides))
-6. Optionally add **Request Match Conditions** so the rule answers only some of the requests its URL pattern accepts (see [Request Match Conditions](#request-match-conditions))
+5. For single-response sources, optionally set a **Status Code** and **Response Headers** to override what the source returned (see [Status and Header Overrides](#status-and-header-overrides))
+6. Optionally add **Request Match Conditions** (including a **GraphQL operation** name) so the rule answers only some of the requests its URL pattern accepts (see [Request Match Conditions](#request-match-conditions))
 7. Enable the rule
 
     ![WePROXA Map Local window](@assets/generated/screenshots/features/map-local/window.png)
@@ -38,12 +39,13 @@ You can also create a Map Local rule by **right-clicking a request** in the requ
 
 - **Toggle individual rules** on or off using the toggle switch next to each rule
 - **Toggle all rules** at once using the global enable/disable button
-- **Sort rules** by name, creation date, or last updated date
+- **Sort rules** by **Rule order** (the default, matching proxy evaluation order), name, creation date, or last updated date
+- **Reorder rules** in **Rule order** view by dragging a rule's handle or using the arrow keys, `Home`, and `End` with the handle focused
 - **Edit** or **delete** rules at any time
 - **Duplicate** a rule to create an independent copy of its pattern and response content
 - **Export** and **import** rule files when you need to share mocks with a team
 
-Each rule card shows its source as a **Local**, **Inline**, or **Remote** badge, and a rule carrying [request match conditions](#request-match-conditions) shows how many it has, so a rule that answers only part of its URL pattern is visible without opening it.
+Each rule card shows its source as a **Local**, **Inline**, **Sequence**, or **Remote** badge, and a rule carrying [request match conditions](#request-match-conditions) shows how many it has, so a rule that answers only part of its URL pattern is visible without opening it.
 
 :::note
 Free accounts are limited to **5 Map Local rules**. Upgrade to Pro for unlimited rules.
@@ -59,12 +61,12 @@ When several enabled rules match the same request, the **first rule in precedenc
 2. **Creation time** — within one priority band, the **oldest rule wins**.
 3. **Rule ID** — a stable tiebreaker for rules that share a timestamp, such as a bulk import.
 
-Precedence follows creation time, not the order shown in the panel, so re-sorting the list or editing a rule does not change which one serves the response. The ordering is stable across edits and app restarts, and it is the same order every listing shows — the rule listed first is the rule that will actually answer.
+Tool panels sort by **Rule order** by default — the exact order the proxy evaluates rules in, so the rule shown first is the one that answers first. Switching to another sort (name, created, or updated) only changes the display; it does not change runtime precedence.
 
-If an overlapping rule is not producing the response you expect, narrow its URL pattern, add [request match conditions](#request-match-conditions), or give it a higher priority. Deleting and recreating a rule makes it the *newest* and therefore the **lowest** priority of its band.
+To change which overlapping rule wins, switch to **Rule order** and drag a rule into place (or focus its reorder handle and use the arrow keys, `Home`, or `End`). WePROXA adjusts the fewest rule priorities needed in one atomic save. You can also narrow a rule's URL pattern, add [request match conditions](#request-match-conditions), or set explicit priorities through the MCP `weproxa_rules_setPriority` tool. Deleting and recreating a rule makes it the *newest* and therefore the **lowest** priority of its band.
 
 :::note
-Priority is currently set through the MCP `weproxa_rules_setPriority` tool rather than the rule panel. A priority you set that way is preserved when you edit the rule in the UI. The same precedence order applies to Breakpoint, Block List, and Network Conditioning rules. Scripting is different: every matching script runs, and precedence order decides which one runs first.
+The same precedence order and **Rule order** drag/keyboard reordering apply to [Map Remote](/guide/features/map-remote/), Breakpoints, Block List, Network Conditioning, and Scripting. Scripting is different in one respect: every matching script runs, and precedence order decides which one runs first.
 :::
 
 ### Duplicating Rules
@@ -93,15 +95,16 @@ This is useful for:
 
 ## Response Source
 
-Each Map Local rule serves its response from one of three sources:
+Each Map Local rule serves its response from one of four sources:
 
 - **Local file** — serve JSON, text, images, video, or audio from a file on disk. Paths selected in the file dialog, typed by hand, or authored through MCP all use the same backend reader, so the editor and preview see the same file the proxy serves. WePROXA watches the file for external edits, and this source works offline. This is the default.
 - **Inline body** — the response body is stored on the rule itself and **nothing is written to disk**. There is no file to place, no path to keep valid, and no file to lose when the rule moves between machines. Best for small JSON fixtures and forced error payloads.
+- **Sequence** — serve different responses on successive matching calls without writing a script. Each step defines a **Status Code** (default `200`), **Times** (how many consecutive calls receive that step, default `1`), **Response Headers**, and **Body**. Use **Move up** / **Move down** to reorder steps (up to 100 steps and 32 MiB of combined body size). After the configured steps run, the final step repeats indefinitely. Editing the rule resets its position, and switching or re-activating the [Scenario](/guide/features/scenarios/) restarts all active sequences from step 1. Sequences work in Scenario/Workspace bundles, [MCP tools](/guide/guides/mcp-integration/#weproxa_maplocal_addrule), and [headless CLI reports](/guide/guides/headless-cli/#har-files-and-reports) (`sequenceHits`).
 - **Remote URL** — point the rule at an HTTP or HTTPS URL. WePROXA fetches that asset **on demand** the first time a matching request arrives; the response is **not saved to disk**, and a bounded in-memory cache keeps repeat matches fast. This is handy for swapping in a replacement image, script, or bundle hosted elsewhere without downloading it first.
 
 When you pick **Remote URL**, WePROXA validates the address inline and only accepts a well-formed `http://` or `https://` URL.
 
-An inline rule carries its whole response in the Scenario bundle it is exported in, so a fixture set built from inline rules is portable with no attached files.
+Inline and sequence rules carry their responses directly inside the Scenario bundle they are exported in, so fixture sets built from them are portable with no attached files.
 
 ## Status and Header Overrides
 
@@ -122,22 +125,27 @@ A rule matches on URL pattern and method by default. **Request Match Conditions*
 
 Conditions read the **incoming request**, never the mocked response. **Every** condition you add must hold for the rule to answer; a rule whose conditions do not all hold is skipped, and the next rule in precedence order gets its chance.
 
-Four kinds of condition are available:
+Five kinds of condition are available:
 
 | Condition | Reads | Notes |
 | --- | --- | --- |
+| **GraphQL operation** | The GraphQL operation name from GET persisted queries, JSON payloads/batches, or `application/graphql` bodies | Exact GraphQL name match; matching one operation in a batch is enough |
 | **Request Query Parameters** | A named query parameter | Names are case-**sensitive** |
 | **Request Headers** | A named request header | Names are case-**insensitive** |
 | **Request Body Contains** | The whole request body | Plain substring match |
 | **Request Body JSON Path** | A value inside a JSON request body | Paths look like `user.email` or `items[0].id`; a leading `$.` is accepted and ignored |
 
-Each condition (except **Body Contains**) uses one of three operators:
+Each condition (except **GraphQL operation** and **Body Contains**) uses one of three operators:
 
 - **equals** — present and exactly equal to the value you gave. For a JSON path, a string also matches the equivalent number or boolean, so `"42"` matches `42`.
 - **exists** — present with any value.
 - **absent** — not present at all.
 
 A request whose body is not valid JSON satisfies **no** JSON path condition, including `absent` — an unparseable body is not treated as a request that merely omitted the field.
+
+:::tip[GraphQL shortcuts]
+Right-click any GraphQL request with a named operation in the request list and choose **Match Operation ({operation}) → Map Local...** to open a new rule prefilled with the endpoint pattern, the exact GraphQL operation name, and the captured response.
+:::
 
 :::tip[Conditions narrow, they never widen]
 A conditional rule answers only part of the traffic its URL pattern accepts, so it can be shadowed by a broader rule but can never shadow one. When a conditional fixture and a catch-all share a pattern, either create the conditional rule first or give it a higher [priority](#rule-precedence), otherwise the catch-all answers everything.
@@ -151,7 +159,7 @@ Map Local rules support flexible URL matching with glob patterns:
 - **Glob patterns** — `https://api.example.com/v1/*`
 - **Host-only** — `*api.example.com*` to match all requests to a specific domain
 
-As you type a **URL Pattern**, WePROXA validates the glob live and shows whether it's valid. The same check runs across all rule panels — Map Local, Block List, Breakpoints, Network Conditioning, and Scripting — and patterns can't contain spaces.
+As you type a **URL Pattern**, WePROXA validates the glob live and shows whether it's valid. The same check runs across all rule panels — Map Local, Map Remote, Block List, Breakpoints, Network Conditioning, and Scripting — and patterns can't contain spaces. Decrypted HTTPS URLs include non-standard ports (for example `https://api.example.com:8443/v1`), and a pattern without a port matches port `443` only.
 
 ## Response File Format
 

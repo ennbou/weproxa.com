@@ -10,11 +10,11 @@ Scenarios live inside a [Workspace](/guide/features/workspaces/). A Workspace re
 A Scenario stores:
 
 - A name and optional acceptance criteria, expected outcome, and HTTP(S) ticket URL
-- References to Workspace-owned Map Local, Breakpoint, Block List, Network Conditioning, and Scripting rules
-- An enabled state for each of those five tools
+- References to Workspace-owned Map Local, Map Remote, Breakpoint, Block List, Network Conditioning, and Scripting rules
+- An enabled state for each of those six tools
 - Optional [Pass-Through containment](/guide/features/pass-through/), declared [SSL prerequisites](#declared-ssl-prerequisites), and free-form tags
 
-A newly created Scenario starts with **all five tools enabled**, so its rules answer traffic as soon as it is activated. A Scenario born with silent tool switches would look activated while answering nothing.
+A newly created Scenario starts with **all six tools enabled**, so its rules answer traffic as soon as it is activated. A Scenario born with silent tool switches would look activated while answering nothing. (Scenarios created before Map Remote existed keep Map Remote off until you turn it on.)
 
 Rules are reusable definitions. A Scenario references them instead of copying them, so two acceptance criteria can intentionally share the same mock or script. **Shared Rules** apply to every Scenario in the Workspace. The effective live setup is the active Scenario plus Shared Rules, filtered by each rule’s own enabled state and the Scenario’s tool states.
 
@@ -23,7 +23,7 @@ Rules are reusable definitions. A Scenario references them instead of copying th
 1. Open the **Workspaces** sidebar and expand the Workspace that owns the setup.
 2. Choose **New scenario**, give it a clear acceptance-criterion name, and optionally add the criteria, expected outcome, and an HTTP(S) ticket link.
 3. Add new rules or reuse definitions from **Shared Rules** and the **Rule Library**.
-4. Set the five tool toggles for the Scenario.
+4. Set the six tool toggles for the Scenario.
 5. Select **Activate**, review the summary of rules and tools that will change, and confirm.
 
 Creating or selecting a Scenario does not change live traffic. Only activation applies its effective rules and tool states. Activation is atomic, so traffic never runs against a half-applied setup.
@@ -41,7 +41,7 @@ Selecting an inactive Scenario does not change live traffic. Choose **Activate**
 The activation summary also reports three things that make a Scenario look applied while answering nothing. All three are advisory — they never block an activation:
 
 - **Shadowed rules** — a rule an earlier rule always answers before, so it can never fire. See [Verify a Scenario actually answers](#verify-a-scenario-actually-answers).
-- **Rules under a disabled tool** — rules sitting beneath one of the five switches the Scenario turns off. They will silently never match.
+- **Rules under a disabled tool** — rules sitting beneath one of the six switches the Scenario turns off. They will silently never match.
 - **Unsatisfied SSL hosts** — hosts the Scenario declared it needs decrypted that this machine does not intercept.
 
 The sidebar, the native **Workspaces** menu, and the tray all show the active Workspace and Scenario and provide quick switching. The toolbar can show them too — enable **Show workspace and scenario switcher** in **Settings › Appearance**, since it is hidden by default.
@@ -69,9 +69,9 @@ Use **Add existing rule** to reference a definition from the Rule Library. Remov
 
 ## Rule Precedence
 
-Every first-match-wins tool — Map Local, Breakpoints, Block List, and Network Conditioning — resolves overlapping rules the same way: by **priority**, then **creation time** within a priority band, then rule ID as a stable tiebreaker. Higher priority wins, and a rule with no priority sits in the neutral band where every rule sat before the field existed.
+Every first-match-wins tool — Map Local, Map Remote, Breakpoints, Block List, and Network Conditioning — resolves overlapping rules the same way: by **priority**, then **creation time** within a priority band, then rule ID as a stable tiebreaker. Higher priority wins, and a rule with no priority sits in the neutral band where every rule sat before the field existed.
 
-The listings sort by the same key, so **the rule listed first is the rule that will answer**. Set a priority to promote a narrow fixture above a catch-all without recreating either, or use a negative value to demote a catch-all below everything else. See [Rule Precedence](/guide/features/map-local/#rule-precedence) for the details.
+Tool panels sort by **Rule order** by default — matching this precedence order, so **the rule listed first is the rule that will answer**. Drag a rule (or use the arrow keys, `Home`, and `End` on its reorder handle) to promote a narrow fixture above a catch-all without recreating either, or set explicit priorities through MCP. See [Rule Precedence](/guide/features/map-local/#rule-precedence) for the details.
 
 Scripting does not pick a winner. Every matching script runs, in this same order, and each script sees the changes made by the scripts before it.
 

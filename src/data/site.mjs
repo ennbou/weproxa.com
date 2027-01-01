@@ -2,7 +2,7 @@
 // Plain JavaScript, so astro.config.mjs can import it as well as the pages and components.
 
 /** The app version the download links point at. `pnpm bump:version` in the app repository rewrites it. */
-export const APP_VERSION = '3.14.0';
+export const APP_VERSION = '3.15.0';
 
 export const CONTACT_EMAIL = 'contact@weproxa.com';
 

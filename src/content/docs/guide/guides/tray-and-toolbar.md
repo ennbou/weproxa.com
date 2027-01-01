@@ -12,7 +12,8 @@ The main toolbar includes:
 - **Clear** - remove the requests currently shown in the list. When a filter is active, Clear removes only the displayed matches and leaves the rest of the session intact; with no filter it clears every captured request. The button's tooltip reflects which of the two it will do.
 - **Remote capture / LAN access** - use the device button to choose whether the proxy listens only on `127.0.0.1` or on your local network address.
 - **Start / stop proxy** - toggle capture on the configured proxy port.
-- **Tool buttons** - open Map Local, Breakpoints, Block List, Network Conditioning, Scripting, Diff, and [JSON Tools](/guide/features/json-tools/).
+- **No Caching** - force fresh responses on `GET` and `HEAD` requests over plain HTTP and decrypted HTTPS by stripping `If-None-Match` and `If-Modified-Since`, adding `no-cache` to the request's `Cache-Control`, and adding `no-store` to the response's `Cache-Control` (including Map Local answers). Writes, protocol upgrades, `If-Range`, and undecrypted tunnels are left untouched. Rewritten exchanges carry the **No Caching** tool marker, and the setting is remembered across launches.
+- **Tool buttons** - open Map Local, [Map Remote](/guide/features/map-remote/), Breakpoints, Block List, Network Conditioning, Scripting, Diff, and [JSON Tools](/guide/features/json-tools/).
 - **Certificate menu** - manage SSL host and app rules and open certificate setup.
 - **Settings** - open WePROXA settings.
 - **Update** - shows only while there is an update to act on: available, downloading, ready, or failed. See [Update Button](#update-button).
@@ -55,7 +56,7 @@ Use toolbar customization when you want a quieter workspace or only use a subset
 2. Go to **Appearance**.
 3. In **Toolbar Tools**, check the tools you want shown in the toolbar.
 
-On a fresh install, **Map Local**, **Breakpoints**, and **Diff** are visible; **Block List**, **Network Conditioning**, **Scripting**, and **JSON Tools** remain available from the application menu until you add them. Your selection is saved automatically and synced across WePROXA windows. Existing installations keep their saved toolbar layout during upgrades.
+On a fresh install, **Map Local**, **Breakpoints**, and **Diff** are visible; **Map Remote**, **Block List**, **Network Conditioning**, **Scripting**, and **JSON Tools** remain available from the application menu until you add them. Your selection is saved automatically and synced across WePROXA windows. Existing installations keep their saved toolbar layout during upgrades.
 
 ## Show the Workspace and Scenario Switcher
 
@@ -116,7 +117,7 @@ The tray menu works even when the main window is closed or hidden. On macOS it a
 - Start or stop the proxy.
 - Add a [capture marker](/guide/features/inspect-requests/#capture-markers). While the [global shortcut](/guide/guides/keyboard-shortcuts/#global-shortcut) is active, the menu shows it next to **Add Marker**.
 - Open any tool window.
-- Toggle Map Local, Breakpoints, Block List, Network Conditioning, and Scripting.
+- Toggle Map Local, Map Remote, Breakpoints, Block List, Network Conditioning, and Scripting.
 - Switch the active workspace or acceptance-criteria setup from the **Workspaces** submenu, which groups **Switch Workspace** and **Switch Scenario**.
 - Open Settings.
 - Quit WePROXA.

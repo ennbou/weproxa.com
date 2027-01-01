@@ -1,6 +1,6 @@
 ---
-title: Sessions & HAR Export
-description: Save captures, record traffic into persistent sessions, and share HTTP exchanges as HAR files.
+title: Sessions & HAR
+description: Save captures, record traffic into persistent sessions, and import or export HTTP exchanges as HAR files.
 ---
 
 Sessions keep named collections of requests and responses for later investigation. They remain available after you clear the live traffic log or restart WePROXA. Find them under **Explorer → Sessions**.
@@ -39,7 +39,7 @@ To keep the current live request-list view:
 
 These list actions apply to all requests currently shown, including rows outside the visible scroll area. Right-clicking one row does not narrow the session to that row.
 
-Recordable views can combine app, host, path, remote device, [iOS Simulator](/guide/guides/ios-simulator/#viewing-simulator-traffic), or **AI Calls** selections with URL search, content-type filters, and Advanced Filters. Selecting **AI Calls**, one of its formats, or one of its models records the [model API calls](/guide/features/ai-inspector/#find-model-calls) that match it. The scope is captured when the session is created; changing the live view later does not change what that session records.
+Recordable views can combine app, host, path, remote device, [iOS Simulator](/guide/guides/ios-simulator/#viewing-simulator-traffic), **AI Calls**, or **GraphQL** selections with URL search, content-type filters, and Advanced Filters. Selecting **AI Calls**, one of its formats, or one of its models records the [model API or MCP calls](/guide/features/ai-inspector/#find-model-calls) that match it; selecting a GraphQL operation records requests running that operation. The scope is captured when the session is created; changing the live view later does not change what that session records.
 
 A request or response search cannot be used for recording. Views whose membership changes with SSL settings or tool activity also cannot be recorded. You can still save their displayed requests as a **Picked requests** snapshot; the dialog explains why recording is unavailable. Use a URL search, app, host, or supported Advanced Filter when you need a recording.
 
@@ -73,6 +73,19 @@ A recording stops when its timer ends, the session fills, WePROXA cannot save an
 
 Clearing the live log or switching Workspaces leaves sessions available. A recording keeps its scope until stopped. [Resetting settings](/guide/guides/troubleshooting/#reset-weproxa-to-defaults) also preserves stored sessions, but the resulting restart ends active recordings. Sessions preserve HTTP exchanges and captured bodies; WebSocket frame histories and [capture markers](/guide/features/inspect-requests/#capture-markers) belong to the live log.
 
+## Import a HAR File
+
+You can import HAR 1.2 files — saved from a browser's developer tools, another proxy, or WePROXA's own export — as new persistent sessions:
+
+- Choose **File → Import HAR File...** (`⌘ O` on macOS, `Ctrl + O` on Windows and Linux).
+- Click **Import HAR File...** in the **Explorer → Sessions** header.
+- Drag and drop one or more `.har` files onto the WePROXA window.
+- Call `weproxa_trafficSessions_importHar` from an [MCP client](/guide/guides/mcp-integration/#weproxa_trafficsessions_importhar).
+
+WePROXA reads the file as a stream and reveals the new session once the import completes. If an import fails, no partial session is left behind.
+
+Entries that cannot be read, requests that never reached the network (such as `data:` or `blob:` URLs), and entries past the **25,000-request** session limit are skipped and counted in the completion message. Imported entries are tagged for [AI Inspector](/guide/features/ai-inspector/) and GraphQL operations automatically so you can filter and inspect them like captured traffic.
+
 ## Export as HAR
 
 HAR is an HTTP Archive format for exchanging captured requests, responses, and timing information.
@@ -90,6 +103,6 @@ Turning the option off includes captured credentials and bodies. Sanitization ap
 
 ## Sessions in AI Workflows
 
-AI clients connected through MCP can create, record, read, and export these sessions with the [traffic session tools](/guide/guides/mcp-integration/#traffic-sessions). A session an agent creates appears in **Explorer → Sessions** at once, and a request the agent just triggered is already in the session when it lists it.
+AI clients connected through MCP can create, record, import, read, and export these sessions with the [traffic session tools](/guide/guides/mcp-integration/#traffic-sessions). A session an agent creates or imports appears in **Explorer → Sessions** at once, and a request the agent just triggered is already in the session when it lists it.
 
 Do not confuse them with [MCP capture sessions](/guide/guides/mcp-integration/#capture-sessions), which only label requests in the live log for grouping exploration runs. Capture sessions keep nothing once the live log is cleared.

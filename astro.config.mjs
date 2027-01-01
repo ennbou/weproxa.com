@@ -96,7 +96,7 @@ export default defineConfig({
 								label: 'Features',
 								items: [
 									{ label: 'Inspect Requests', slug: 'guide/features/inspect-requests' },
-									{ label: 'Sessions & HAR Export', slug: 'guide/features/sessions' },
+									{ label: 'Sessions & HAR', slug: 'guide/features/sessions' },
 									{ label: 'JSON Tools', slug: 'guide/features/json-tools' },
 									{ label: 'Workspaces', slug: 'guide/features/workspaces' },
 									{ label: 'Scenarios', slug: 'guide/features/scenarios' },
@@ -104,6 +104,7 @@ export default defineConfig({
 									{ label: 'AI Inspector', slug: 'guide/features/ai-inspector' },
 									{ label: 'Breakpoints', slug: 'guide/features/breakpoints' },
 									{ label: 'Map Local', slug: 'guide/features/map-local' },
+									{ label: 'Map Remote', slug: 'guide/features/map-remote' },
 									{ label: 'Repeat Requests', slug: 'guide/features/repeat-requests' },
 									{ label: 'Diff Requests', slug: 'guide/features/diff-requests' },
 									{ label: 'Block List', slug: 'guide/features/block-list' },

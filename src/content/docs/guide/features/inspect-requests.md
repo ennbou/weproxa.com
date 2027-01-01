@@ -13,7 +13,7 @@ The default layout opens with the source sidebar visible and the **URL** column 
 - **Method** — GET, POST, PUT, DELETE, etc. (shows "BLOCKED" for blocked requests)
 - **Code** — HTTP status code with color coding (green for 2xx, blue for 3xx, orange for 4xx, red for 5xx)
 - **Scheme** — `HTTP`, `HTTPS`, `WS`, or `WSS` (secure traffic shown in green)
-- **Tools** — Indicates which user-facing tools modified the request or response (e.g., Breakpoint, Map Local)
+- **Tools** — Indicates which user-facing tools modified the request or response (e.g., Breakpoint, Map Local, Map Remote, No Caching)
 - **Host** — The server hostname
 - **URL** — The full request URL
 - **Path** — The URL path
@@ -22,7 +22,8 @@ The default layout opens with the source sidebar visible and the **URL** column 
 - **HTTP Version** — Negotiated protocol (HTTP/1.1, HTTP/2.0, etc.)
 - **Client** — The application or browser that made the request, shown with its app icon on macOS, Windows, and Linux when one is available (a generic glyph is used as a fallback)
 - **Simulator** — The iOS Simulator device that sent the request, with its OS. Hidden by default. Empty for requests from outside a Simulator. See [iOS Simulator](/guide/guides/ios-simulator/#viewing-simulator-traffic)
-- **AI** — For a model API call, the model the request asks for and the API format. Hidden by default. Empty for other requests. Sorting by this column keeps the calls to one model together. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
+- **AI** — For a model API call or MCP request, the model or MCP call (`tools/call search`) and the API format. Hidden by default. Empty for other requests. Sorting by this column keeps calls to one model together. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
+- **GraphQL** — For a GraphQL request, the operation name and type (or batch summary), read from GET persisted queries, JSON payloads and batches, or `application/graphql` bodies. Hidden by default. While hidden, the operation name appears beside the URL (or Path when **URL** is hidden)
 - **Request Size** — Request body size
 - **Response Size** — Response body size, or tunnel byte totals after an upgraded connection closes
 - **Time** — Timestamp of the request (HH:MM:SS)
@@ -91,18 +92,21 @@ Right-click any request to access quick actions. Related actions are grouped int
 
 - **Add to Filters** — append **Same Host**, **Same Path**, **Same Endpoint**, **Similar Requests**, or **Same Client** conditions to the advanced filter, or hold **⌘** / **Ctrl** to replace the current query instead (Pro; see [Advanced Filtering](/guide/features/advanced-filtering/#filter-from-the-context-menu))
 - **Copy as cURL** — Copy the request as a `curl` command
+- **Copy as Code** — Copy the request as code in **JavaScript (fetch)**, **JavaScript (axios)**, **Python (requests)**, **Swift (URLSession)**, **Kotlin (OkHttp)**, or **Go (net/http)**
 - **Enable / Disable SSL for {host}** — Toggle HTTPS interception for the request's host
 - **Repeat** — Choose **Repeat Now** to re-execute immediately, or **Repeat with Edit...** to modify the request first
 - **Save N Shown Requests as Session...** — Copy the current live view into a [persistent Session](/guide/features/sessions/)
 - **Record Session with This View...** — Record new traffic matching a supported live view
 - **Export N Shown Requests as HAR...** — Export the currently shown live requests, with sensitive-data sanitization enabled by default
+- **Match Operation ({operation})** — Shown for GraphQL requests with a named operation; opens **Map Local...** (with the captured response), **Add Breakpoint...**, or **Add to Block List...** prefilled with the endpoint pattern and exact operation name
 - **Tools** — Open a utility or create a rule from the request:
   - **Add to Diff** — Select requests to compare side by side
   - **Inspect JSON** — Send the response body to the [JSON Tools](/guide/features/json-tools/) workbench
-  - **Map Local** — Create a Map Local rule pre-filled with the request's URL
-  - **Add Breakpoint** — Create a breakpoint rule for the request's URL pattern
-  - **Add Block Rule** — Block requests matching this URL
-  - **Add Throttle Rule** — Add a network conditioning rule for this URL
+  - **Map Local...** — Create a Map Local rule pre-filled with the request's URL
+  - **Map Remote...** — Create a [Map Remote](/guide/features/map-remote/) rule pre-filled with the request's origin
+  - **Add Breakpoint...** — Create a breakpoint rule for the request's URL pattern
+  - **Add to Block List...** — Block requests matching this URL
+  - **Add to Network Conditioning...** — Add a network conditioning rule for this URL
 
 The context menu only shows actions that apply to the selected request. Internal lifecycle markers, such as upgraded tunnel handling, are kept out of tool labels so the list focuses on rules you configured.
 
@@ -151,8 +155,10 @@ When you select an HTTPS request from a host that WePROXA is not decrypting, a b
 - **Headers** — All request headers in a key-value table (count shown in the tab label)
 - **Query** — The URL query string decoded into a name/value table (count shown in the tab label). This tab appears only when the request URL has query parameters, and empty names or values are shown as `(empty)`
 - **Cookies** — Request `Cookie` headers parsed into individual cookie names and values
+- **JWT** — Decodes JSON Web Tokens found in request headers, cookies, or query parameters, showing the header, claims, and validity both when the request was sent and now (**Valid**, **Expired when sent**, **Expired since sent**, **Not yet valid when sent**, or **No expiry**), with **Copy token** and **Copy claims as JSON** actions. WePROXA decodes tokens without verifying signatures. This tab appears only when a JWT is present
+- **Form** — Displays `multipart/form-data` and `application/x-www-form-urlencoded` request bodies as a structured field table, showing field values, file names, content types, and byte sizes. This tab appears only for form bodies
 - **Body** — Request body with syntax highlighting (JSON, XML, HTML, etc.), or media preview for binary content
-- **AI** — For a model API call, what the model was asked: instructions, messages, tools, and parameters. This tab appears only for model calls. See [AI Inspector](/guide/features/ai-inspector/)
+- **AI** — For a model API call or MCP request over HTTP, what the client sent: instructions, messages, tools, parameters, or JSON-RPC requests. This tab appears only for recognized AI or MCP calls. See [AI Inspector](/guide/features/ai-inspector/)
 - **Raw** — Full HTTP/1.1 request format (method, path, headers, and body)
 
 Large request bodies load on demand so selecting a request stays responsive even when the payload is big. Body buffering is bounded so unusually large uploads cannot force WePROXA to keep unlimited data in memory.
@@ -161,7 +167,7 @@ When a request carries multiple `Cookie` headers, the Headers tab keeps them tid
 
 The request Cookies table reserves separate widths for names and values. Long names and values wrap within their columns so they remain readable in a narrow details panel.
 
-If a tool modified the request (e.g., Breakpoint, Block List), a "Modified By" indicator is shown.
+If a tool modified the request (e.g., Breakpoint, Block List, Map Remote, No Caching), a **Modified by** indicator is shown. When a [Map Remote](/guide/features/map-remote/) rule redirected the request, a **Sent to** line shows the destination URL it was forwarded to.
 
 If the request came from an iOS Simulator, a **Simulator** line under the request tabs names the device and its OS. Hover over it to see the device's UDID (unique device ID).
 
@@ -170,7 +176,7 @@ If the request came from an iOS Simulator, a **Simulator** line under the reques
 - **Headers** — All response headers in a key-value table (count shown in the tab label)
 - **Cookies** — Response `Set-Cookie` headers grouped by cookie, including attributes such as `Path`, `Domain`, `HttpOnly`, `Secure`, and `SameSite`
 - **Body** — Response body with auto-formatting and syntax highlighting. JSON is pretty-printed. Images, video, and audio are previewed inline with file metadata (content type, size, dimensions)
-- **AI** — For a model API call, what came back: how the response ended, the model's output, and token usage. This tab appears only for model calls
+- **AI** — For a model API call or MCP request over HTTP, what came back: how the response ended, the model's output and token usage, or the server's JSON-RPC responses. This tab appears only for recognized AI or MCP calls
 - **Raw** — Full HTTP/1.1 response format (status line, headers, and body)
 - **Frames** — WebSocket frames for successful `101 Switching Protocols` responses, with sent/received filters, payload search, opcodes, sizes, and timestamps
 
@@ -198,8 +204,9 @@ Toggle to the source/tree view in the sidebar to see requests organized into sec
 - **Saved Requests** — Persistent HTTPS request snapshots you explicitly saved from the details panel
 - **Sessions** — Named collections of stored exchanges, including active recordings; select a session to inspect it or use **+** to create one ([Sessions & HAR Export](/guide/features/sessions/))
 - **Filters** — Your [saved advanced filters](/guide/features/advanced-filtering/#saved-filters) (Pro)
-- **Modified by Tool** — Requests changed by a tool, grouped under the tool that changed them (Map Local, Breakpoints, Block List, Network Conditioning, Scripting, Pass-Through, or Repeat), so you can see exactly what each rule touched. Requests you replayed appear under the **Repeat** group, and requests refused by [Pass-Through containment](/guide/features/pass-through/) under **Pass-Through**. Long lists collapse behind a **Show N more** control
-- **AI Calls** — Model API calls in the live log, grouped by format (OpenAI Chat Completions, OpenAI Responses, Anthropic Messages), then by model. Calls that name no model are listed last. The group appears once WePROXA captures a model call, and the Explorer search matches format and model names. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
+- **Modified by Tool** — Requests changed by a tool, grouped under the tool that changed them (Map Local, Map Remote, Breakpoints, Block List, Network Conditioning, Scripting, Pass-Through, No Caching, or Repeat), so you can see exactly what each rule touched. Requests you replayed appear under the **Repeat** group, and requests refused by [Pass-Through containment](/guide/features/pass-through/) under **Pass-Through**. Long lists collapse behind a **Show N more** control
+- **AI Calls** — Model API calls and MCP HTTP requests in the live log, grouped by format (OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Gemini `generateContent`, Amazon Bedrock Converse, MCP), then by model or MCP call. Calls that name no model are listed last. The group appears once WePROXA captures an AI or MCP call, and the Explorer search matches format and model names. See [AI Inspector](/guide/features/ai-inspector/#find-model-calls)
+- **GraphQL** — GraphQL requests in the live log, grouped by operation name (a batch is counted once per operation name), with anonymous operations listed last. The group appears once WePROXA captures a GraphQL request
 - **Pinned** — Manually pinned hosts for quick access (pin/unpin via right-click)
 - **SSL Enabled** — Hosts with SSL interception enabled (toggle via right-click)
 - **SSL Enabled Apps** — Apps with SSL interception enabled, grouped as app → host → path

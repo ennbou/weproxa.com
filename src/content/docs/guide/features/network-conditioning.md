@@ -39,10 +39,11 @@ You can also create a rule by **right-clicking a request** in the request list a
 
 - **Toggle individual rules** on or off using the toggle switch next to each rule
 - **Toggle all rules** at once using the global enable/disable button
-- **Sort rules** by name, creation date, or last updated date
+- **Sort rules** by **Rule order** (the default, matching proxy evaluation order), name, creation date, or last updated date
+- **Reorder rules** in **Rule order** view by dragging a rule's handle or using the arrow keys, `Home`, and `End` with the handle focused
 - **Edit** or **delete** rules at any time
 
-When multiple rules match the same request, only one applies: the first in [precedence order](/guide/features/map-local/#rule-precedence). A rule with a higher priority wins. Within the same priority, the oldest rule wins. Sorting the panel does not change which rule applies. Priority is currently set through the MCP `weproxa_rules_setPriority` tool.
+When multiple rules match the same request, only one applies: the first in [precedence order](/guide/features/map-local/#rule-precedence). Dragging rules in **Rule order** updates their priorities automatically; switching to another sort only changes the display. Priority can also be set through the MCP `weproxa_rules_setPriority` tool.
 
 :::note
 Free accounts are limited to **3 Network Conditioning rules**. Upgrade to Pro for unlimited rules.

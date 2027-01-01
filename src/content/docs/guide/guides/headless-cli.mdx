@@ -72,6 +72,8 @@ Logs go to standard error, so standard output holds only this line. Wait for it 
 | `caCert` | The CA certificate file clients must trust for decrypted hosts |
 | `caSpkiSha256` | The SHA-256 hash of the CA's public key, in base64, for [Chrome](#browsers) |
 | `mcpSocket` | The MCP address with [`--mcp`](#let-an-ai-agent-drive-the-run), otherwise `null` |
+| `controlUrl` | Base URL (`http://127.0.0.1:<port>`) of the [control endpoint](#control-endpoint), present only with `--control-port` |
+| `controlToken` | Per-run bearer token for the [control endpoint](#control-endpoint), present only with `--control-port` |
 
 New fields may appear in later versions. Read the fields you need and ignore the rest.
 
@@ -87,10 +89,11 @@ New fields may appear in later versions. Read the fields you need and ignore the
 
 Give the run one bundle:
 
-- `--scenario <FILE>` imports a [Scenario bundle](/guide/features/scenarios/#share-a-portable-scenario) into the default Workspace and activates it.
+- `--scenario <FILE>` imports a [Scenario bundle](/guide/features/scenarios/#share-a-portable-scenario) into the default Workspace and activates it. Pass `--scenario` only once; to layer or switch between multiple Scenarios, export a Workspace bundle instead.
 - `--workspace <FILE>` imports a [Workspace bundle](/guide/features/workspaces/#exporting-and-importing-a-workspace) (`.weproxa-workspace.json`) and activates its Scenario.
+- `--scenario-name <NAME>` (requires `--workspace`) picks the starting Scenario inside the Workspace bundle by name (case-insensitive), overriding the bundle's default active Scenario.
 
-You cannot pass both. The run reads the bundle before it starts. A bad file stops the run before the proxy opens.
+You cannot pass both `--scenario` and `--workspace`. The run reads the bundle before it starts. A bad file or unknown Scenario name stops the run before the proxy opens.
 
 If the Scenario declares [containment](/guide/features/pass-through/#carrying-containment-in-a-scenario), the run turns it on. So a Scenario that seals the proxy in the app seals it in CI too.
 
@@ -106,6 +109,37 @@ By default, each run makes a new temporary data directory and deletes it when it
 
 - Only one WePROXA process can use a data directory. The run refuses a folder that the app or another run uses, and exits with code `3`.
 - Each run imports its bundle again. A folder you reuse across runs keeps growing.
+
+## Run One Command (`weproxa-cli run`)
+
+Instead of starting `headless` in the background, waiting for `--ready-file`, sourcing `weproxa-cli env`, and stopping the proxy by hand, wrap a single command with `weproxa-cli run`:
+
+```sh
+weproxa-cli run \
+  --scenario fixtures/checkout.weproxa-scenario.json \
+  --ssl-host api.example.com \
+  --har "$RUNNER_TEMP/weproxa.har" \
+  --report "$RUNNER_TEMP/weproxa-report.json" \
+  --fail-on-unmatched \
+  --fail-on-unused-rules \
+  -- npm test
+```
+
+`run` accepts every flag `headless` accepts, with three differences designed for one-command jobs:
+
+- **Free port by default.** `--port` defaults to `0` (a free port) unless you pass a port explicitly, so a run never collides with the desktop app or another job.
+- **Automatic environment setup.** Before starting your command, `run` computes the same proxy and CA bundle variables [`weproxa-cli env`](#point-your-tools-at-the-run) prints and passes them directly to the command's environment (plus `WEPROXA_CONTROL_URL` and `WEPROXA_CONTROL_TOKEN` when [`--control-port`](#control-endpoint) is set).
+- **Clean standard output.** Standard output belongs solely to your command. The ready line is written only when `--ready-file` is passed, and WePROXA logs go to standard error.
+
+The command runs in its own process group. `SIGINT`, `SIGTERM`, and `SIGHUP` are forwarded to the group; WePROXA waits for the command to exit (so cleanup requests still pass through the proxy), stops any leftover child processes, writes the HAR and report files, and judges the checks. Interactive terminal job control (`Ctrl + Z`, `fg`, `bg`) works too.
+
+### Exit Codes for `run`
+
+- When the command fails (or cannot be started), `run` returns the command's exit code (`1–255`, `126` if not executable, `127` if not found, `128 + N` if ended by signal `N`).
+- When the command exits with `0`, `run` returns the proxy run's own exit code (`0`, `4`, or `5`).
+- Startup errors (`1`, `2`, `3`) exit before the command starts, and a second stop signal exits immediately with `130`.
+
+Because a command can also exit with `4` or `5`, WePROXA logs which side failed to standard error, and `--report` records every check either way.
 
 ## Run in the Background
 
@@ -256,7 +290,7 @@ Send `SIGINT`, `SIGTERM`, or `SIGHUP`. Pressing `Ctrl + C` sends `SIGINT`. When 
 4. Judges the checks and writes the report.
 5. Deletes a temporary data directory.
 
-A second signal quits at once, without this cleanup, with exit code `130`. A signal that arrives while the run starts lets the start finish, then stops the run without a ready line.
+A second signal quits at once, without this cleanup, with exit code `130`. A duplicate of the same signal arriving within 500 ms does not count as a second signal — so wrappers such as `npm run` or `pnpm run` that forward `Ctrl + C` twice still let the run finish writing its HAR and report files. A signal that arrives while the run starts lets the start finish, then stops the run without a ready line.
 
 :::tip
 A shell script that starts a command in the background can set it to ignore `SIGINT`. Stop a background run with `kill -TERM`.
@@ -310,7 +344,8 @@ The report says what the run's rules and clients did:
 ```
 
 - `traffic` counts the run's requests. `complete` is `false` when the recording stopped early. `blocked` counts requests a Block rule or containment refused. `failed` counts requests that got no response although no rule refused them.
-- `rules` lists every rule of the active Scenario with its hit count. `live` is `false` for a disabled rule, or a rule under a tool that is off.
+- `rules` lists every rule of the final active Scenario with its hit count. `live` is `false` for a disabled rule, or a rule under a tool that is off. For [Map Local response sequences](/guide/features/map-local/#response-source), each rule also includes `sequenceHits`, an array of per-step match counts in sequence order.
+- `scenarios` lists every Scenario exercised during the run in first-seen order (merging repeated visits), with each Scenario's own `rules` and `shadowedRules`. When a run switches Scenarios via the [control endpoint](#control-endpoint) or MCP, `--fail-on-unused-rules` and `--fail-on-shadowed-rules` are judged across every exercised Scenario.
 - `containmentDenials` and `certificateRejections` list each distinct request or client once, with a count. Long lists stop at a fixed size and count the rest in `omitted`.
 - `checks` lists all four checks, each with `enforced`, so the report looks the same whichever flags you set.
 
@@ -345,6 +380,37 @@ Standard error and the report say which check failed and why.
 | `130` | A second signal quit at once, without cleanup |
 
 A code never changes its meaning in later versions, so scripts can depend on it.
+
+## Control Endpoint
+
+Some test runners (such as Maestro JavaScript flows) can make HTTP calls during a run, but cannot speak MCP over a Unix socket or spawn shell commands. Pass `--control-port <PORT>` (`0` for a free port) to start a narrow loopback-only HTTP control API for the run:
+
+```sh
+weproxa-cli run \
+  --workspace fixtures/checkout.weproxa-workspace.json \
+  --scenario-name "Happy path" \
+  --ssl-host api.example.com \
+  --control-port 0 \
+  -- ./run-e2e.sh
+```
+
+The endpoint is off unless `--control-port` is passed, and is compiled into `weproxa-cli` only (never into the desktop app):
+
+- Always binds `127.0.0.1` even when `--allow-lan` is set.
+- Requires `Authorization: Bearer <token>` with a per-run 256-bit random token. The ready line exposes `controlUrl` and `controlToken` (`--ready-file` is written with `0600` permissions on Unix when a token is present), and `weproxa-cli run` passes them to the command as `WEPROXA_CONTROL_URL` and `WEPROXA_CONTROL_TOKEN`.
+- Rejects requests carrying an `Origin` header, a cross-site `Sec-Fetch-Site` header, or a `Host` header that does not match the loopback listener.
+- Calls to the control endpoint are exempted from [Pass-Through containment](/guide/features/pass-through/) even when `HTTP_PROXY` is set.
+
+### Endpoints
+
+| Method and path | What it does |
+|---|---|
+| `GET /scenario` | Returns the active `workspaceId`, `scenarioId`, `scenarioName`, all available `scenarios` names in the Workspace, and the current capture `cursor`. |
+| `POST /scenario` | Body: `{"name": "<scenario>"}`. Synchronously activates the named Scenario (trimmed, case-insensitive) and returns the active Scenario, `containment`, and `cursor`. Returns `404` listing valid names if not found. |
+| `GET /requests` | Lists captured requests (newest `limit` without `since`, or paginating forward with `since`). Query params: `method`, `url` (substring, or glob if it contains `*` or `?`), `status`, `since` (capture `cursor`), `limit` (`1–200`, default `50`), `bodySizeLimit` (default `65536`, capped at 8 MiB total per response). URLs, headers, and bodies are always redacted. |
+| `GET /requests/count` | Counts matching requests (`method`, `url`, `status`, `since`) and optionally waits until at least `atLeast` (default `1`) settled matches arrive, up to `timeoutMs` (max `60000` ms). Returns `{ count, matched, timedOut, cursor }`. |
+
+Switching Scenarios with `POST /scenario` preserves hit counts and shadowing results from every exercised Scenario in the final report's `scenarios` array, and re-activating the current Scenario resets [Map Local response sequences](/guide/features/map-local/#response-source) back to step 1.
 
 ## Let an AI Agent Drive the Run
 
@@ -393,7 +459,7 @@ curl -fsSL https://weproxa.com/cli | bash
 
 ## Example: GitHub Actions
 
-This job serves a Scenario to the tests, records the run, and fails when a request was not mocked or a rule was never used:
+With `weproxa-cli run`, a single step serves a Scenario to your tests, records the run, and fails the job if the tests fail, a request was not mocked, or a rule was never used:
 
 ```yaml
 jobs:
@@ -403,30 +469,18 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install weproxa-cli
-        run: curl -fsSL https://weproxa.com/cli | WEPROXA_CLI_VERSION=3.12.0 bash
+        run: curl -fsSL https://weproxa.com/cli | WEPROXA_CLI_VERSION=3.15.0 bash
 
       - name: Run the tests through WePROXA
         run: |
-          ready="$RUNNER_TEMP/weproxa.ready"
-          weproxa-cli headless \
+          weproxa-cli run \
             --scenario fixtures/checkout.weproxa-scenario.json \
             --ssl-host api.example.com \
-            --ready-file "$ready" \
             --har "$RUNNER_TEMP/weproxa.har" \
             --report "$RUNNER_TEMP/weproxa-report.json" \
             --fail-on-unmatched \
-            --fail-on-unused-rules &
-          run=$!
-
-          vars="$(weproxa-cli env --ready-file "$ready" --format sh)"
-          eval "$vars"
-          tests=0
-          npm test || tests=$?
-
-          kill -TERM "$run"
-          proxy=0
-          wait "$run" || proxy=$?
-          [ "$tests" -eq 0 ] && [ "$proxy" -eq 0 ]
+            --fail-on-unused-rules \
+            -- npm test
 
       - name: Keep the HAR file and the report
         if: always()
@@ -444,6 +498,7 @@ Run `weproxa-cli <command> --help` for the full list of flags.
 
 | Command | What it does |
 |---|---|
+| `weproxa-cli run` | Starts a headless proxy around one command, passes proxy/CA variables, and stops when it ends |
 | `weproxa-cli headless` | Runs the proxy until it gets a stop signal |
 | `weproxa-cli env` | Prints the variables that send a job's tools through a run |
 | `weproxa-cli ca create` | Creates a CA to keep, for `--ca-cert` and `--ca-key` |

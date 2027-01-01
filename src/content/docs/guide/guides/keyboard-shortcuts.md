@@ -15,6 +15,8 @@ The **Settings** → **Keyboard Shortcuts** screen lists the most common shortcu
 |---|---|
 | Start / stop the proxy | `⌘ P` / `Ctrl + P` |
 | Clear captured requests | `⌘ K` / `Ctrl + K` |
+| Compose a new request | `⌘ N` / `Ctrl + N` |
+| Import a HAR file as a session | `⌘ O` / `Ctrl + O` |
 | Focus the search / filter input | `⌘ F` / `Ctrl + F` |
 | Show / hide the advanced filter panel | `⌘ ⇧ F` / `Ctrl + Shift + F` |
 
@@ -66,6 +68,7 @@ The Explorer and Workspaces shortcuts expand the left panel first if it is colla
 | Action | Shortcut |
 |---|---|
 | Open Map Local | `⌘ ⇧ M` / `Ctrl + Shift + M` |
+| Open Map Remote | `⌘ ⇧ R` / `Ctrl + Shift + R` |
 | Open Breakpoints | `⌘ ⇧ B` / `Ctrl + Shift + B` |
 | Open Block List | `⌘ ⇧ K` / `Ctrl + Shift + K` |
 | Open Network Conditioning | `⌘ ⇧ N` / `Ctrl + Shift + N` |
@@ -77,7 +80,7 @@ Tool shortcuts open the matching tool window. Use the toolbar, tray, or tool pan
 
 ### Individual Rule Windows
 
-On a focused rule card in Map Local, Breakpoints, Block List, Network Conditioning, or Scripting:
+On a focused rule card in Map Local, Map Remote, Breakpoints, Block List, Network Conditioning, or Scripting:
 
 | Action | Shortcut |
 |---|---|
@@ -86,9 +89,11 @@ On a focused rule card in Map Local, Breakpoints, Block List, Network Conditioni
 
 You can also `⌘`-click / `Ctrl`-click the card. Opening an already-open rule focuses its existing window. See [Detached Rule Editors](/guide/features/workspaces/#detached-rule-editors) for how the editor follows its Workspace.
 
+While sorted by **Rule order**, focus a rule card's reorder handle and press `↑`, `↓`, `Home`, or `End` to change its evaluation order with the keyboard.
+
 ## Tool Rule Forms
 
-These shortcuts work while an add/edit form is open in Breakpoints, Block List, Network Conditioning, or Scripting:
+These shortcuts work while an add/edit form is open in Map Remote, Breakpoints, Block List, Network Conditioning, or Scripting:
 
 | Action | Shortcut |
 |---|---|

@@ -137,7 +137,8 @@ WePROXA shows an in-app warning whenever part of the active filter cannot run ag
 - **Response Header** — search across response header names and values
 - **Request Cookies** — cookies sent with the request
 - **Response Set-Cookie** — cookies set by the response
-- **AI Model** — the model a [model API call](/guide/features/ai-inspector/) asks for (e.g., `gpt-4o`, `claude-sonnet-4-5`). Empty for requests that are not model calls, and for calls that name no model
+- **AI Model or MCP Call** — for a [model API call](/guide/features/ai-inspector/), the model requested (e.g., `gpt-4o`, `claude-sonnet-4-5`); for an MCP HTTP request, what it calls (e.g., `tools/call search`). Empty for other requests or calls that name no model
+- **GraphQL Operation** — the operation name(s) a GraphQL request runs (e.g., `GetUser`), read from GET persisted queries, JSON payloads and batches, or `application/graphql` bodies. For batched requests running multiple operations, positive operators match if **any** operation in the batch matches, and negative operators match only if **none** do
 
 ### Enum fields
 
@@ -145,7 +146,8 @@ WePROXA shows an in-app warning whenever part of the active filter cannot run ag
 - **Protocol** — HTTP version (HTTP/0.9, HTTP/1.0, HTTP/1.1, HTTP/2.0, HTTP/3.0)
 - **Status Code** — HTTP status code, with wildcard support (e.g., `2xx` for any 200-level, `4xx` for any 400-level)
 - **Content Type** — response MIME type with common values (JSON, HTML, CSS, images, etc.)
-- **AI API** — the format of a [model API call](/guide/features/ai-inspector/): OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages. Its first operator, **Is any**, matches every model call, so picking the field shows only model calls at once. **Is none** matches every other request
+- **AI API** — the format of a [model API or MCP call](/guide/features/ai-inspector/): OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Gemini `generateContent`, Amazon Bedrock Converse, or MCP. Its first operator, **Is any**, matches every recognized AI or MCP call, so picking the field filters to them at once. **Is none** matches every other request
+- **GraphQL Type** — the GraphQL operation kind (`Query`, `Mutation`, or `Subscription`). Its first operator, **Is any**, matches every GraphQL request (including persisted queries whose document type is not sent in the request). **Is none** matches non-GraphQL requests
 
 ### Numeric fields
 
@@ -170,7 +172,7 @@ Different field types support different operators:
 ### Enum operators
 `Equals` · `Does not equal` · `Is one of` · `Is not one of`
 
-**AI API** also takes `Is any` and `Is none`.
+**AI API** and **GraphQL Type** also take `Is any` and `Is none`.
 
 ### Date operators
 `Equals` · `Before` · `After` · `Between`
@@ -197,5 +199,6 @@ Saved request snapshots are filtered client-side by metadata only.
 - Use `matches regex` for complex pattern matching (e.g., `/api/v[0-9]+/users`)
 - Use `duration > 1000` to find slow requests (over 1 second)
 - Use `response body contains error` to search inside response payloads
-- Use `AI API is any` AND `AI Model starts with claude` to find every call to a Claude model, whatever host it went to
+- Use `AI API is any` AND `AI Model or MCP Call starts with claude` to find every call to a Claude model, whatever host it went to
+- Use `GraphQL Type equals Mutation` AND `GraphQL Operation contains Checkout` to isolate GraphQL checkout mutations on a shared `/graphql` endpoint
 - When working in **Saved Requests**, prefer host, path, method, status, size, and timestamp filters over body or header filters

@@ -610,7 +610,7 @@ Run the MCP client on the same host and as the same OS user as WePROXA. The priv
 
 List captured HTTP requests using advanced query filters, bounded pagination, and newest/oldest ordering. Filters can target ordinary request/response fields plus `sessionId`, `scenarioId`, `client`, `simulatorId` (the UDID of an iOS Simulator, as the `simulator.id` of a captured request reports it), `answeredByOrigin`, `answeringRuleId`, `answeringRuleKey`, `responseTool`, and `weproxaInternal`. A replay keeps the `client` and `simulatorId` of the request it resends, so it matches both; its `requestTools` holds `repeat`. Response bodies are not included.
 
-To find [model API calls](/guide/features/ai-inspector/), filter on `aiFormat` (`openaiChatCompletions`, `openaiResponses`, or `anthropicMessages`; `isNotEmpty` matches any model call) and `aiModel`. In the default `full` view, each model call carries `aiCall`, for example `{ "format": "openaiResponses", "model": "gpt-5" }`. `model` is left out when the call names none. WePROXA reads the format from the path and the body, never the host, so a call through a gateway or to a local server matches too. A call captured a moment ago may not have `aiCall` yet, because WePROXA reads it in the background.
+To find [model API or MCP calls](/guide/features/ai-inspector/), filter on `aiFormat` (`openaiChatCompletions`, `openaiResponses`, `anthropicMessages`, `geminiGenerateContent`, `bedrockConverse`, or `mcp`; `isNotEmpty` matches any AI or MCP call) and `aiModel`. In the default `full` view, each recognized call carries `aiCall`, for example `{ "format": "openaiResponses", "model": "gpt-5" }` (or `{ "format": "mcp", "model": "tools/call search" }` for MCP over HTTP; `model` is left out when the call names none, and `aiCall` is redacted when MCP privacy protection is enabled). To find GraphQL requests, filter on `graphqlType` (`query`, `mutation`, `subscription`, or `isNotEmpty` for any GraphQL request) and `graphqlOperation`; recognized GraphQL requests carry a `graphql` tag. Requests redirected by [Map Remote](/guide/features/map-remote/) carry `remoteMapping` with the rule and redacted destination URL. A call captured a moment ago may not have `aiCall` or `graphql` yet, because WePROXA reads both in the background.
 
 In the default `full` view, a failed certificate handshake can carry `failure: "certificateRejected"`. The compact view omits this diagnostic; fetch the request for details. A silent early close can have the same label as an explicit refusal, so check [certificate troubleshooting](/guide/faq/#why-does-an-app-refuse-the-weproxa-certificate) before treating it as proof that the CA is untrusted.
 
@@ -744,6 +744,10 @@ Read one entry's request with its headers and a bounded body. `bodySizeLimit` ta
 
 Read one entry's response with its headers, a bounded body, tool markers, and the Map Local rule that answered it. Takes the same `bodySizeLimit` and applies the same redaction.
 
+#### `weproxa_trafficSessions_importHar`
+
+Import a HAR 1.2 file into a new persistent traffic session and return the created session. `path` must be an absolute path ending in `.har` or `.json`; `name` is optional (at most 120 characters). Requests that never reached the network (`data:`, `blob:`), unreadable entries, and entries past the 25,000-request session limit are skipped and counted in `skipped`. Nothing is created if the file is not a valid HAR file or holds no importable requests.
+
 #### `weproxa_trafficSessions_exportHar`
 
 Write a session to a HAR 1.2 file and return the path and entry count. `path` must be absolute and end in `.har`, and its folder must already exist. An existing file at that path is replaced. The file includes what a running recording has captured so far, and a failed export never leaves a partial file.
@@ -765,7 +769,7 @@ List saved filters with their queries. Each query has the shape `weproxa_request
 Save a named filter. Names are unique, ignoring case, and at most 100 characters. The query must be one the request list can run and show in its query builder:
 
 - **Fields:** only the request list's fields. `sessionId`, `scenarioId`, `simulatorId`, `answeredByOrigin`, `answeringRuleId`, `answeringRuleKey`, `responseTool`, and `weproxaInternal` are rejected. Use them with `weproxa_requests_list` instead.
-- **Operators and values:** each field takes only its own operators. `method`, `protocol`, `statusCode`, and `contentType` take only the values the list offers, for example `statusCode` `"404"` or `"4xx"` with `equals`, `notEquals`, `in`, or `notIn`. `aiFormat` takes `openaiChatCompletions`, `openaiResponses`, or `anthropicMessages` with those four operators, and also `isNotEmpty` (any model call) and `isEmpty` (not a model call). `aiModel` is a text field.
+- **Operators and values:** each field takes only its own operators. `method`, `protocol`, `statusCode`, and `contentType` take only the values the list offers, for example `statusCode` `"404"` or `"4xx"` with `equals`, `notEquals`, `in`, or `notIn`. `aiFormat` takes `openaiChatCompletions`, `openaiResponses`, `anthropicMessages`, `geminiGenerateContent`, `bedrockConverse`, or `mcp` with those four operators, and also `isNotEmpty` (any AI or MCP call) and `isEmpty`. `aiModel` is a text field. `graphqlType` takes `query`, `mutation`, or `subscription` plus `isNotEmpty` and `isEmpty`, and `graphqlOperation` is a text field.
 - **Regular expressions:** a pattern must mean the same thing in JavaScript, so inline flags such as `(?i)` and classes such as `\p{L}` are rejected.
 - **Shape:** at least one condition, a unique `id` on every condition and group, at most 100 conditions and groups, and at most 8 levels of nesting.
 
@@ -809,7 +813,7 @@ List a Workspace’s Scenarios, active Scenario ID, Shared Rule references, and 
 
 #### `weproxa_scenarios_create`
 
-Create an empty Scenario without activating it. It starts with **all five rule tools enabled** unless `initialToolStates` says otherwise, so its rules answer traffic as soon as it is activated. Containment, SSL prerequisites, and tags can be declared here instead of through their own tools; an invalid declaration creates nothing rather than a half-configured Scenario.
+Create an empty Scenario without activating it. It starts with **all six rule tools enabled** unless `initialToolStates` says otherwise, so its rules answer traffic as soon as it is activated. Containment, SSL prerequisites, and tags can be declared here instead of through their own tools; an invalid declaration creates nothing rather than a half-configured Scenario.
 
 #### `weproxa_scenarios_update`
 
@@ -869,11 +873,11 @@ Import a bundle file as a new Scenario with fresh rule IDs. The Scenario is crea
 
 #### `weproxa_rules_list`
 
-List Map Local, Breakpoint, Block List, Network Conditioning, and Scripting rules in **one** call. Filters apply across every tool, results identify the inspected Workspace, and every rule is tagged with its owning tool. Rules report their hit counts, so a fixture with zero hits after a run is dead or shadowed.
+List Map Local, Map Remote, Breakpoint, Block List, Network Conditioning, and Scripting rules in **one** call. Filters apply across every tool, results identify the inspected Workspace, and every rule is tagged with its owning tool. Rules report their hit counts, so a fixture with zero hits after a run is dead or shadowed.
 
 #### `weproxa_rules_createBatch`
 
-Create, refresh, or explicitly prune with up to **200 operations** across all five rule tools in one atomic call. The whole batch is validated first and committed together — one disk write and one matcher rebuild per affected tool instead of one per rule — so a failure never leaves a half-built Scenario, which is itself a false green.
+Create, refresh, or explicitly prune with up to **200 operations** across all six rule tools (`mapLocal`, `mapRemote`, `breakpoints`, `blockList`, `networkConditioning`, `scripting`) in one atomic call. The whole batch is validated first and committed together — one disk write and one matcher rebuild per affected tool instead of one per rule — so a failure never leaves a half-built Scenario, which is itself a false green.
 
 Entries use the same shape as the single-rule `add` tools, tagged with `tool`, so there is no second schema to learn.
 
@@ -909,15 +913,15 @@ Stop the proxy.
 
 #### `weproxa_proxy_status`
 
-Read the current running state, port, and LAN-access state without changing anything.
+Read the current running state, port, LAN-access state, and active [upstream proxy](/guide/guides/settings/#upstream-proxy) (`upstreamProxy`: `kind`, `host`, `port`, `hasLogin`, `bypassHosts`, or `null` when connecting directly) without changing anything. Upstream proxy configuration is deliberately read-only over MCP and never exposes credentials.
 
 ### Map Local
 
 #### `weproxa_mapLocal_addRule`
 
-Add a rule that serves an **inline body**, a local file, or a remote HTTP(S) asset for matching requests.
+Add a rule that serves an **inline body**, a **response sequence**, a local file, or a remote HTTP(S) asset for matching requests.
 
-Set `sourceType: "inline"` and pass `body` to author a fixture in one call, with no file to write or keep in sync. `statusCode` and `responseHeaders` override whatever the source returned, whichever source that is, and `match` narrows the rule to some of the requests its URL pattern accepts:
+Set `sourceType: "inline"` and pass `body` to author a fixture in one call, with no file to write or keep in sync. Set `sourceType: "sequence"` and pass `responses` (an array of `{ statusCode, responseHeaders, body, times }` steps — `status` and `headers` are also accepted as aliases) to return different responses on successive matching calls, with the final entry repeating indefinitely. `statusCode` and `responseHeaders` override whatever a single-response source returned, and `match` narrows the rule to some of the requests its URL pattern accepts:
 
 ```json
 {
@@ -932,7 +936,7 @@ Set `sourceType: "inline"` and pass `body` to author a fixture in one call, with
 }
 ```
 
-`match` also reads request `headers`, a request-body substring (`bodyContains`), and JSON fields (`bodyJsonPath`, such as `user.email`). Every condition takes `op: "equals" | "exists" | "absent"`, and all of them must hold. See [Request Match Conditions](/guide/features/map-local/#request-match-conditions).
+`match` also reads `graphqlOperation` (exact GraphQL operation name), request `headers`, a request-body substring (`bodyContains`), and JSON fields (`bodyJsonPath`, such as `user.email`). Every condition except `graphqlOperation` and `bodyContains` takes `op: "equals" | "exists" | "absent"`, and all of them must hold. See [Request Match Conditions](/guide/features/map-local/#request-match-conditions).
 
 #### `weproxa_mapLocal_updateRule`
 
@@ -946,11 +950,29 @@ Remove a Map Local rule by ID.
 
 List Map Local rules.
 
+### Map Remote
+
+#### `weproxa_mapRemote_addRule`
+
+Add a [Map Remote](/guide/features/map-remote/) rule that redirects matching requests to another origin (`target`, such as `http://localhost:3000` — scheme, host, and optional port only) while keeping their method, path, query, headers, and body. Set `preserveHostHeader: true` when the target server routes by the original hostname.
+
+#### `weproxa_mapRemote_updateRule`
+
+Update an existing Map Remote rule.
+
+#### `weproxa_mapRemote_removeRule`
+
+Remove a Map Remote rule by ID.
+
+#### `weproxa_mapRemote_listRules`
+
+List Map Remote rules.
+
 ### Breakpoints
 
 #### `weproxa_breakpoints_addRule`
 
-Add a rule that pauses matching requests, responses, or both for inspection.
+Add a rule that pauses matching requests, responses, or both for inspection. Pass an optional `graphqlOperation` to pause only requests running that exact GraphQL operation name.
 
 #### `weproxa_breakpoints_updateRule`
 
@@ -998,7 +1020,7 @@ Resolving from anywhere emits the same event the editor window listens for, so a
 
 Add a rule that blocks matching traffic. `action` defaults to `{ "type": "forbidden" }`; use `{ "type": "closeConnection" }` for an immediate transport failure or `{ "type": "hang", "holdMs": 90000 }` to hold before dropping, up to five minutes.
 
-Use `client` to restrict the rule to one local application (`{ "type": "application", "name": "Safari" }`) or one remote device IP (`{ "type": "remoteIp", "ip": "192.168.1.5" }`). Application matching is exact and can fail open when the owning process cannot be resolved; use the rule's hit count to verify it fired.
+Use `client` to restrict the rule to one local application (`{ "type": "application", "name": "Safari" }`) or one remote device IP (`{ "type": "remoteIp", "ip": "192.168.1.5" }`). Pass an optional `graphqlOperation` to block only requests running that exact GraphQL operation name (requires SSL interception on HTTPS endpoints). Application matching is exact and can fail open when the owning process cannot be resolved; use the rule's hit count to verify it fired.
 
 #### `weproxa_blockList_updateRule`
 
@@ -1096,7 +1118,7 @@ Return the current mode, its source (`default`, `manual`, or `scenario`), and an
 
 #### `weproxa_tools_getEnabled`
 
-Read the enabled state of Map Local, Breakpoints, Block List, Network Conditioning, and Scripting.
+Read the enabled state of Map Local, Map Remote, Breakpoints, Block List, Network Conditioning, and Scripting.
 
 #### `weproxa_tools_setEnabled`
 

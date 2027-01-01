@@ -79,7 +79,7 @@ WePROXA is a **native proxy debugger for macOS, Windows, and Linux** built with 
     View detailed request and response information including headers, body, timing, and more — all in a clean, responsive interface.
   </Card>
   <Card title="Keep & Share Captures" icon="document">
-    Save traffic in named sessions, record a test run by app, host, or filters, and export HTTP exchanges as HAR files.
+    Save traffic in named sessions, record a test run by app, host, or filters, and import or export HTTP exchanges as HAR files.
   </Card>
   <Card title="Explore JSON" icon="seti:json">
     Format payloads, browse trees, infer schemas, and query captured responses with jq or JSONPath.
@@ -88,7 +88,7 @@ WePROXA is a **native proxy debugger for macOS, Windows, and Linux** built with 
     Inspect WebSocket upgrades frame by frame with direction filters, payload search, opcodes, and live message updates.
   </Card>
   <Card title="Read AI Calls" icon="comment-alt">
-    Read OpenAI and Anthropic API calls as a conversation: instructions, messages, tools, tool calls, and token usage. Works with gateways, local models, and Codex.
+    Read OpenAI, Anthropic, Gemini, Amazon Bedrock, and MCP HTTP calls with turn-by-turn diffs, token usage, and list prices. Works with gateways, local models, and Codex.
   </Card>
   <Card title="Connect AI Agents" icon="puzzle">
     Let Claude Code, Codex, Cursor, or GitHub Copilot read captured traffic, write mocks, and replay requests through WePROXA's MCP server. Included in Pro.
@@ -163,13 +163,18 @@ The free tier has no time limit and covers everyday debugging. Pro removes every
     href="/guide/features/inspect-requests/"
   />
   <LinkCard
-    title="Sessions & HAR Export"
-    description="Keep captures across restarts, record test runs, and share traffic as HAR files."
+    title="Sessions & HAR"
+    description="Keep captures across restarts, record test runs, and import or export traffic as HAR files."
     href="/guide/features/sessions/"
   />
   <LinkCard
+    title="Map Remote"
+    description="Redirect matching requests to another origin such as localhost or staging."
+    href="/guide/features/map-remote/"
+  />
+  <LinkCard
     title="AI Inspector"
-    description="Read captured model API calls, including Codex WebSocket turns."
+    description="Read OpenAI, Anthropic, Gemini, Amazon Bedrock, and MCP HTTP calls, plus turn diffs and Codex WebSocket turns."
     href="/guide/features/ai-inspector/"
   />
   <LinkCard

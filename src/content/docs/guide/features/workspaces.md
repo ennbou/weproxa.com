@@ -10,6 +10,7 @@ Workspaces separate projects and environments. Each Workspace contains [Scenario
 Each Workspace owns reusable rule definitions for these tools:
 
 - [Map Local](/guide/features/map-local/)
+- [Map Remote](/guide/features/map-remote/)
 - [Breakpoints](/guide/features/breakpoints/)
 - [Block List](/guide/features/block-list/)
 - [Network Conditioning](/guide/features/network-conditioning/)
@@ -66,7 +67,7 @@ Edits are saved immediately. New rules created from an inactive Scenario editor 
 
 ### Detached Rule Editors
 
-Hold `⌘` on macOS or `Ctrl` on Windows while clicking a rule card to open that rule in its own window. With the card focused, `⌘ Enter` or `Ctrl + Enter` does the same. This works for Map Local, Breakpoints, Block List, Network Conditioning, and Scripting. A plain click still opens the inline form.
+Hold `⌘` on macOS or `Ctrl` on Windows while clicking a rule card to open that rule in its own window. With the card focused, `⌘ Enter` or `Ctrl + Enter` does the same. This works for Map Local, Map Remote, Breakpoints, Block List, Network Conditioning, and Scripting. A plain click still opens the inline form.
 
 Opening the same rule again focuses its existing window. Each editor uses that tool's usual form, and closing the form closes the window.
 

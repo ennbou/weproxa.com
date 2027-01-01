@@ -1,11 +1,21 @@
 ---
 title: Repeat Requests
-description: Replay captured HTTP requests with optional modifications.
+description: Replay captured HTTP requests with optional modifications, or compose new requests from scratch.
 ---
 
-The Repeat feature lets you resend any captured request — exactly as-is or with modifications — making it easy to test APIs and debug edge cases.
+The Repeat feature lets you resend any captured request — exactly as-is or with modifications — or compose a brand-new HTTP/HTTPS request from scratch, making it easy to test APIs and debug edge cases.
 
 Repeated requests use the same upstream connection handling as captured traffic. HTTPS repeats can negotiate HTTP/2 when the origin supports it, while requests carrying upgrade headers use HTTP/1.1 semantics so WebSocket-style handshakes remain compatible.
+
+## Compose a New Request
+
+To send a request without capturing one first:
+
+1. Choose **File → New Request…** or press `⌘ N` (macOS) / `Ctrl + N` (Windows and Linux).
+2. A blank **New Request** editor opens.
+3. Choose the HTTP method, enter the URL, add any headers or request body, and click **Send** (or press `⌘ Enter` / `Ctrl + Enter`).
+
+Composed requests run through the same executor as replayed requests, show their response inline, and appear in the main request list under the **Repeat** tool.
 
 ## Quick Repeat
 

@@ -27,7 +27,7 @@ Free accounts are limited to **2 Scripting rules**. Upgrade to Pro for unlimited
 5. Select **Run on request**, **Run on response**, or both.
 6. Write the script and save the rule.
 
-Each rule can be enabled or disabled individually, duplicated, edited, deleted, and sorted by name or date. The global Scripting toggle turns the whole rule engine on or off without deleting rules. The script editor expands to use the available panel height, including when Scripting is opened in a detached tool window.
+Each rule can be enabled or disabled individually, duplicated, edited, deleted, reordered by dragging (or using the arrow keys, `Home`, and `End`) in **Rule order** view to control execution order, and sorted by name or date. The global Scripting toggle turns the whole rule engine on or off without deleting rules. The script editor expands to use the available panel height, including when Scripting is opened in a detached tool window.
 
 ## Importing and Exporting Rules
 
